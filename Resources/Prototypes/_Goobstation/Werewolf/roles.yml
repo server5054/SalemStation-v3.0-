@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: antag
+  id: Werewolf
+  name: roles-antag-werewolf-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-werewolf-description
+
+- type: antag
+  id: WerewolfConverted
+  name: roles-antag-werewolf-converted-name
+  antagonist: true
+  setPreference: false
+  objective: roles-antag-werewolf-converted-description
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: WerewolfMindRole
+  name: Werewolf Role
+  components:
+  - type: MindRole
+    antagPrototype: Werewolf
+    exclusiveAntag: true
+    roleType: SoloAntagonist
+    subtype: role-subtype-werewolf
+  - type: WerewolfRole
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: WerewolfConvertedMindRole
+  name: Converted Werewolf Role
+  components:
+  - type: MindRole
+    antagPrototype: WerewolfConverted
+    roleType: TeamAntagonist
+    subtype: role-subtype-werewolf-converted
+  - type: WerewolfConvertedRole

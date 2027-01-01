@@ -55,6 +55,8 @@ using Content.Shared.Mech.Components;
 using Content.Server.Mech.Systems;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.CovenMember;
+using Content.Server.CovenNecromancy;
 
 
 namespace Content.Server.Zombies;
@@ -120,14 +122,19 @@ public sealed partial class ZombieSystem
     ///     rewrite this, but this is how it shall lie eternal. Turn back now.
     ///     -emo
     /// </remarks>
-    public void ZombifyEntity(EntityUid target, MobStateComponent? mobState = null)
+    public EntityUid? ZombifyEntity(EntityUid target, MobStateComponent? mobState = null, bool covenZombie = false)
     {
         // <Goobstation> - Make the zombie a polymorphed thing
         if (!Resolve(target, ref mobState, logMissing: false))
-            return;
+            return null;
 
-        if (HasComp<ZombieComponent>(target) || HasComp<ZombieImmuneComponent>(target))
-            return;
+        covenZombie |= HasComp<CovenZombieComponent>(target);
+        if (HasComp<ZombieComponent>(target) || HasComp<ZombieImmuneComponent>(target) ||
+            (covenZombie && HasComp<CovenMemberComponent>(target)))
+            return null;
+
+        if (!TryComp(target, out MetaDataComponent? metadata) || metadata.EntityPrototype is null)
+            return null;
 
         RaiseLocalEvent(target, new RejuvenateEvent(false, false)); // Shitmed Change
 
@@ -137,9 +144,6 @@ public sealed partial class ZombieSystem
 
         RemComp<ZombifyOnDeathComponent>(target);
         RemCompDeferred<PendingZombieComponent>(target);
-
-        if (!TryComp(target, out MetaDataComponent? metadata) || metadata.EntityPrototype is null)
-            return;
 
         PolymorphConfiguration polyConfig = new PolymorphConfiguration
         {
@@ -155,7 +159,7 @@ public sealed partial class ZombieSystem
         if (_polymorph.PolymorphEntity(target, polyConfig) is not { } zombie)
         {
             Log.Error($"Failed to polymorph {target} into a zombie!");
-            return;
+            return null;
         }
 
         _meta.SetEntityName(zombie, _nameMod.GetBaseName(target));
@@ -167,10 +171,10 @@ public sealed partial class ZombieSystem
 
         //Don't zombfiy zombies
         if (HasComp<ZombieComponent>(target) || HasComp<ZombieImmuneComponent>(target))
-            return;
+            return null;
 
         if (!Resolve(target, ref mobState, logMissing: false))
-            return;
+            return null;
 
         // Detach role-banned players before zombification
         if (TryComp<ActorComponent>(target, out var actor) && _ban.IsRoleBanned(actor.PlayerSession, BannableZombiePrototypes))
@@ -194,6 +198,8 @@ public sealed partial class ZombieSystem
         RaiseLocalEvent(target, new RejuvenateEvent(false, false)); // Shitmed Change
 
         var zombiecomp = AddComp<ZombieComponent>(target);
+        if (covenZombie)
+            EnsureComp<CovenZombieComponent>(target);
 
         //we need to basically remove all of these because zombies shouldn't
         //get diseases, breath, be thirst, be hungry, die in space, get double sentience, have offspring or be paraplegic.
@@ -383,5 +389,7 @@ public sealed partial class ZombieSystem
 
         if (TryComp<MechPilotComponent>(target, out var mechPilotComponent)) // Goobstation - kick out zombies from mechs on conversion
             _mech.TryEject(mechPilotComponent.Mech, null, target);
+
+        return target;
     }
 }

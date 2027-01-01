@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Humanoid form: only weak to holy damage.
+- type: damageModifierSet
+  id: WerewolfHumanoid
+  coefficients:
+    Holy: 1.5
+
+# Wolf form: tough hide, still weak to holy damage.
+- type: damageModifierSet
+  id: Werewolf
+  coefficients:
+    Blunt: 0.25
+    Slash: 0.25
+    Piercing: 0.25
+    Heat: 0.25
+    Cold: 0.25
+    Caustic: 0.25
+    Shock: 0.25
+    Poison: 0.5
+    Radiation: 0.5
+    Holy: 1.5

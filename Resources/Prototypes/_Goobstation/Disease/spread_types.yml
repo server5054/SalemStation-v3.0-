@@ -6,3 +6,12 @@
 - type: diseaseSpread
   id: Blood
   name: Blood
+
+# Goobstation - tg viruses: skin contact, and contact with infected fluids like blood
+- type: diseaseSpread
+  id: Contact
+  name: Contact
+
+- type: diseaseSpread
+  id: Fluids
+  name: Fluids

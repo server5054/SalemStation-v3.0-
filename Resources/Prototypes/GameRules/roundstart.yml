@@ -30,6 +30,8 @@
       prob: 0.02
     - id: Shadowling # Goob
       prob: 0.02
+    - id: Werewolf # Goobstation
+      prob: 0.05
     - id: Xenoborgs
       prob: 0.05
     #- id: SubWizard # Goob
@@ -49,6 +51,8 @@
       prob: 0.02
     - id: Shadowling # Goob
       prob: 0.02
+    - id: Werewolf # Goobstation
+      prob: 0.05
     - id: Xenoborgs
       prob: 0.05
 

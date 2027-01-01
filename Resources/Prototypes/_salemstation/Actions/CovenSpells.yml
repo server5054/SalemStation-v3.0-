@@ -1,0 +1,144 @@
+- type: entity
+  id: ActionAntagMindSwap
+  parent: BaseAction
+  name: Mind Swap
+  description: Swap consciousness with a living target in your sight temporarily. Your original body is vulnerable.
+  components:
+  - type: Action
+    useDelay: 15
+    checkCanInteract: false
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: blink
+  - type: TargetAction
+    range: 4
+  - type: EntityTargetAction
+    event: !type:AntagMindSwapActionEvent
+    
+
+- type: entity #worldAction
+  id: ActionHexPlayer
+  parent: BaseAction
+  name: Apply Hex
+  description: Silently mark a nearby player with a hex.
+  components:
+  - type: Action
+    checkCanInteract: false
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: magicmissile
+  - type: TargetAction
+    range: 4
+    targetingIndicator: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    rotateOnUse: false
+    whitelist:
+      components:
+      - MindContainer
+    event: !type:CovenHexPlayerActionEvent
+  
+- type: entity
+  id: ActionTriggerHex
+  parent: BaseAction
+  name: Ignite Hexes
+  description: Immobilize yourself for 5 minutes, then ignite and severely damage marked players. Your death stops the countdown.
+  components:
+  - type: Action
+    checkCanInteract: false
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: fireball
+  - type: InstantAction
+    event: !type:CovenTriggerHexActionEvent
+
+- type: entity
+  id: ActionCovenRaiseZombie
+  parent: BaseAction
+  name: Raise Zombie
+  description: Raise a dead mob as a zombie. Its infection cannot turn Coven members.
+  components:
+  - type: Action
+    useDelay: 180
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: spell_default
+  - type: TargetAction
+    range: 4
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+    event: !type:CovenRaiseZombieActionEvent
+
+- type: entity
+  id: ActionCovenGlamour
+  parent: BaseAction
+  name: Apply or Remove Glamour
+  description: Glamour a non-Coven player, or remove your glamour from them.
+  components:
+  - type: Action
+    useDelay: 180
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: spell_default
+  - type: TargetAction
+    range: 4
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:CovenApplyGlamourEvent
+
+- type: entity
+  id: ActionCovenConfigureGlamour
+  parent: BaseAction
+  name: Configure Glamour
+  description: Choose the name and clothing for your next glamour.
+  components:
+  - type: Action
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: spell_default
+  - type: InstantAction
+    event: !type:CovenConfigureGlamourEvent
+  - type: UserInterface
+    interfaces:
+      enum.CovenGlamourUiKey.Key:
+        type: CovenGlamourBoundUserInterface
+
+- type: entity
+  id: ActionCovenSmite
+  parent: BaseAction
+  name: Smite
+  description: Strike a target with a lethal slash. Recharges in one minute.
+  components:
+  - type: Action
+    temporary: true
+    useDelay: 60
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: spell_default
+  - type: TargetAction
+    range: 4
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:CovenSmiteEvent
+
+- type: entity
+  id: ActionCovenFakeBroadcast
+  parent: BaseAction
+  name: False Broadcast
+  description: Send a fabricated station-wide announcement with a custom sender. Recharges in one minute.
+  components:
+  - type: Action
+    temporary: true
+    useDelay: 60
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: spell_default
+  - type: InstantAction
+    event: !type:CovenBroadcastEvent
+  - type: UserInterface
+    interfaces:
+      enum.CovenBroadcastUiKey.Key:
+        type: CovenBroadcastBoundUserInterface

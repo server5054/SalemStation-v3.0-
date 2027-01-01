@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Virology reagents. Mixed with infected blood outside a body, these change advanced viruses (see mutagens.yml).
+
+- type: reagent
+  id: VirusFood
+  name: reagent-name-virus-food
+  group: Biological
+  desc: reagent-desc-virus-food
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: milk
+  color: "#899613"
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 0.5
+
+- type: reagent
+  id: MutagenicAgar
+  name: reagent-name-mutagenic-agar
+  group: Biological
+  desc: reagent-desc-mutagenic-agar
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: bitter
+  color: "#A3C00F"
+
+- type: reagent
+  id: SucroseAgar
+  name: reagent-name-sucrose-agar
+  group: Biological
+  desc: reagent-desc-sucrose-agar
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: sweet
+  color: "#41B0C0"
+
+- type: reagent
+  id: VirusRations
+  name: reagent-name-virus-rations
+  group: Biological
+  desc: reagent-desc-virus-rations
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: bitter
+  color: "#D18AA5"
+
+- type: reagent
+  id: VirusPlasma
+  name: reagent-name-virus-plasma
+  group: Biological
+  desc: reagent-desc-virus-plasma
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: bitter
+  color: "#A69DA9"
+
+- type: reagent
+  id: WeakVirusPlasma
+  name: reagent-name-weak-virus-plasma
+  group: Biological
+  desc: reagent-desc-weak-virus-plasma
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: bitter
+  color: "#A28CA5"
+
+- type: reagent
+  id: DecayingUraniumGel
+  name: reagent-name-decaying-uranium-gel
+  group: Biological
+  desc: reagent-desc-decaying-uranium-gel
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: metallic
+  color: "#67ADBA"
+
+- type: reagent
+  id: UnstableUraniumGel
+  name: reagent-name-unstable-uranium-gel
+  group: Biological
+  desc: reagent-desc-unstable-uranium-gel
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: metallic
+  color: "#2FF2CB"
+
+- type: reagent
+  id: StableUraniumGel
+  name: reagent-name-stable-uranium-gel
+  group: Biological
+  desc: reagent-desc-stable-uranium-gel
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: metallic
+  color: "#04506C"
+
+- type: reagent
+  id: ExoticAgar
+  name: reagent-name-exotic-agar
+  group: Biological
+  desc: reagent-desc-exotic-agar
+  physicalDesc: reagent-physical-desc-enigmatic
+  flavor: bitter
+  color: "#4B1D7A"
+
+# Carries the virus it protects against in its reagent data. Works when injected or swallowed.
+- type: reagent
+  id: Vaccine
+  name: reagent-name-vaccine
+  group: Medicine
+  desc: reagent-desc-vaccine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C81040"

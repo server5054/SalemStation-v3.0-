@@ -1,0 +1,1572 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Symptoms of advanced viruses, ported from /tg/station.
+
+- type: virusSymptom
+  id: Cough
+  name: virus-symptom-cough-name
+  desc: virus-symptom-cough-desc
+  stealth: -1
+  resistance: 3
+  stageSpeed: 1
+  transmission: 2
+  level: 1
+  severity: 1
+  delay: 8.5
+  messageChance: 15
+  cure: Spaceacilin
+  requiredOrgan: Lungs
+  thresholds:
+  - stat: Resistance
+    value: 11
+    desc: virus-threshold-cough-1
+    flags: [ drop ]
+  - stat: Resistance
+    value: 15
+    desc: virus-threshold-cough-2
+    flags: [ fits ]
+  - stat: StageSpeed
+    value: 6
+    desc: virus-threshold-cough-3
+    delay: 4.25
+  - stat: Transmission
+    value: 7
+    desc: virus-threshold-cough-4
+    flags: [ spreadBoost ]
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-cough-5
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 3
+      useMessageChance: true
+      excludeFlags: [ hidden ]
+      messages: [ virus-msg-cough-1, virus-msg-cough-2 ]
+    - minStage: 4
+      emote: Cough
+      spreadRange: 1
+      boostedSpreadRange: 2
+    - minStage: 4
+      requireFlags: [ drop ]
+      dropTinyItems: true
+    - minStage: 4
+      requireFlags: [ fits ]
+      chance: 30
+      emote: Cough
+      repeatEmote: 3
+      messages: [ virus-msg-cough-3 ]
+      popupType: MediumCaution
+      effects:
+      - !type:ModifyParalysis
+        time: 2
+        type: Add
+
+- type: virusSymptom
+  id: Sneezing
+  name: virus-symptom-sneezing-name
+  desc: virus-symptom-sneezing-desc
+  stealth: -2
+  resistance: 3
+  transmission: 4
+  level: 1
+  severity: 1
+  delay: 20
+  cure: Spaceacilin
+  requiredOrgan: Lungs
+  thresholds:
+  - stat: Transmission
+    value: 9
+    desc: virus-threshold-sneezing-1
+    flags: [ spreadBoost ]
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-sneezing-2
+    flags: [ hidden ]
+  - stat: StageSpeed
+    value: 17
+    desc: virus-threshold-sneezing-3
+    flags: [ catapult ]
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 3
+      useMessageChance: true
+      excludeFlags: [ hidden ]
+      emote: Sniff
+    - minStage: 4
+      emote: Sneeze
+      spreadRange: 4
+      boostedSpreadRange: 6
+      spreadFacing: true
+    - minStage: 4
+      requireFlags: [ catapult ]
+      chance: 30
+      throwBackwards: 4
+
+- type: virusSymptom
+  id: Headache
+  name: virus-symptom-headache-name
+  desc: virus-symptom-headache-desc
+  stealth: -1
+  resistance: 4
+  stageSpeed: 2
+  level: 1
+  severity: 1
+  delay: 22.5
+  messageChance: 100
+  cure: SpaceDrugs
+  thresholds:
+  - stat: StageSpeed
+    value: 6
+    desc: virus-threshold-headache-1
+    power: 2
+  - stat: StageSpeed
+    value: 9
+    desc: virus-threshold-headache-2
+    power: 3
+    delay: 45
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-headache-3
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 3
+      excludeFlags: [ hidden ]
+      useMessageChance: true
+      messages: [ virus-msg-headache-1, virus-msg-headache-2 ]
+    - minStage: 4
+      messages: [ virus-msg-headache-3, virus-msg-headache-4 ]
+      popupType: MediumCaution
+    - minStage: 4
+      minPower: 2
+      effects:
+      - !type:MovementSpeedModifier
+        effectProto: VirusSlowdownStatusEffect
+        walkSpeedModifier: 0.6
+        sprintSpeedModifier: 0.6
+        time: 3
+        type: Add
+    - minStage: 5
+      minPower: 3
+      messages: [ virus-msg-headache-5 ]
+      popupType: LargeCaution
+      scaleByPower: false
+      effects:
+      - !type:ModifyParalysis
+        time: 4
+        type: Add
+
+- type: virusSymptom
+  id: Itching
+  name: virus-symptom-itching-name
+  desc: virus-symptom-itching-desc
+  resistance: 3
+  stageSpeed: 3
+  transmission: 1
+  level: 1
+  severity: 1
+  delay: 15
+  cure: Spaceacilin
+  thresholds:
+  - stat: Transmission
+    value: 6
+    desc: virus-threshold-itching-1
+    delay: 7.5
+  - stat: StageSpeed
+    value: 7
+    desc: virus-threshold-itching-2
+    flags: [ scratch ]
+  behavior: !type:StagedSymptom
+    actions:
+    - messages: [ virus-msg-itching-1, virus-msg-itching-2, virus-msg-itching-3, virus-msg-itching-4 ]
+      popupType: Small
+    - minStage: 3
+      requireFlags: [ scratch ]
+      othersMessages: [ virus-msg-itching-5 ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Slash: 0.5
+
+- type: virusSymptom
+  id: Fever
+  name: virus-symptom-fever-name
+  desc: virus-symptom-fever-desc
+  resistance: 3
+  stageSpeed: 3
+  transmission: 2
+  level: 2
+  severity: 2
+  delay: 20
+  messageChance: 20
+  cure: Leporazine
+  thresholds:
+  - stat: Resistance
+    value: 5
+    desc: virus-threshold-fever-1
+    power: 1.5
+    flags: [ unsafe ]
+  - stat: Resistance
+    value: 10
+    desc: virus-threshold-fever-2
+    power: 2.5
+  behavior: !type:BodyTemperatureSymptom
+    key: fever
+    perStage: 2.5
+    actions:
+    - useMessageChance: true
+      messages: [ virus-msg-fever-1, virus-msg-fever-2 ]
+
+- type: virusSymptom
+  id: Chills
+  name: virus-symptom-chills-name
+  desc: virus-symptom-chills-desc
+  stealth: 1
+  resistance: 2
+  stageSpeed: 3
+  transmission: 2
+  level: 2
+  severity: 2
+  delay: 20
+  cure: Leporazine
+  thresholds:
+  - stat: StageSpeed
+    value: 5
+    desc: virus-threshold-chills-1
+    power: 1.5
+    flags: [ unsafe ]
+  - stat: StageSpeed
+    value: 10
+    desc: virus-threshold-chills-2
+    power: 2.5
+  behavior: !type:BodyTemperatureSymptom
+    key: chills
+    perStage: -2.5
+    actions:
+    - maxStage: 4
+      useMessageChance: true
+      messages: [ virus-msg-chills-1, virus-msg-chills-2 ]
+    - minStage: 5
+      messages: [ virus-msg-chills-3, virus-msg-chills-4 ]
+      popupType: MediumCaution
+      effects:
+      - !type:Jitter
+        time: 4
+
+- type: virusSymptom
+  id: Dizziness
+  name: virus-symptom-dizziness-name
+  desc: virus-symptom-dizziness-desc
+  stealth: 1
+  resistance: 1
+  stageSpeed: 3
+  transmission: 3
+  level: 2
+  severity: 2
+  delay: 22.5
+  messageChance: 50
+  cure: Haloperidol
+  cureColor: "#FFD700"
+  thresholds:
+  - stat: Transmission
+    value: 6
+    desc: virus-threshold-dizziness-1
+    power: 2
+    flags: [ druggy ]
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-dizziness-2
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 4
+      useMessageChance: true
+      excludeFlags: [ hidden ]
+      messages: [ virus-msg-dizziness-1, virus-msg-dizziness-2 ]
+    - minStage: 5
+      messages: [ virus-msg-dizziness-3 ]
+      popupType: MediumCaution
+      scaleByPower: false
+      effects:
+      - !type:Drunk
+        boozePower: 20
+    - minStage: 5
+      requireFlags: [ druggy ]
+      scaleByPower: false
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        time: 30
+        type: Add
+
+- type: virusSymptom
+  id: Confusion
+  name: virus-symptom-confusion-name
+  desc: virus-symptom-confusion-desc
+  stealth: 2
+  resistance: 1
+  stageSpeed: 1
+  transmission: 2
+  level: 3
+  severity: 2
+  delay: 20
+  messageChance: 25
+  cure: Synaptizine
+  thresholds:
+  - stat: Resistance
+    value: 6
+    desc: virus-threshold-confusion-1
+    flags: [ brain ]
+  - stat: Transmission
+    value: 6
+    desc: virus-threshold-confusion-2
+    power: 1.5
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-confusion-3
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 4
+      useMessageChance: true
+      excludeFlags: [ hidden ]
+      messages: [ virus-msg-confusion-1, virus-msg-confusion-2 ]
+    - minStage: 5
+      messages: [ virus-msg-confusion-3 ]
+      popupType: MediumCaution
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectShuffle
+        time: 8
+        type: Add
+    - minStage: 5
+      requireFlags: [ brain ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 1
+
+- type: virusSymptom
+  id: Hallucigen
+  name: virus-symptom-hallucigen-name
+  desc: virus-symptom-hallucigen-desc
+  stealth: 1
+  resistance: -2
+  stageSpeed: 2
+  transmission: -1
+  level: 3
+  severity: 2
+  delay: 57.5
+  messageChance: 25
+  cure: Psicodine
+  cureColor: "#FFD700"
+  thresholds:
+  - stat: StageSpeed
+    value: 7
+    desc: virus-threshold-hallucigen-1
+    power: 2
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-hallucigen-2
+    flags: [ fake ]
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 2
+      useMessageChance: true
+      excludeFlags: [ fake ]
+      messages: [ virus-msg-hallucigen-1, virus-msg-hallucigen-2 ]
+    - maxStage: 2
+      useMessageChance: true
+      requireFlags: [ fake ]
+      messages: [ virus-msg-hallucigen-3, virus-msg-hallucigen-4 ]
+    - minStage: 3
+      maxStage: 4
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        time: 10
+        type: Add
+    - minStage: 5
+      messages: [ virus-msg-hallucigen-5, virus-msg-hallucigen-6 ]
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        time: 25
+        type: Add
+
+- type: virusSymptom
+  id: Vomiting
+  name: virus-symptom-vomiting-name
+  desc: virus-symptom-vomiting-desc
+  stealth: -3
+  resistance: 2
+  transmission: 3
+  level: 3
+  severity: 3
+  delay: 52.5
+  messageChance: 100
+  cure: Dylovene
+  cureColor: "#FFD700"
+  requiredOrgan: Stomach
+  thresholds:
+  - stat: Resistance
+    value: 9
+    desc: virus-threshold-vomiting-1
+    flags: [ blood ]
+  - stat: Transmission
+    value: 9
+    desc: virus-threshold-vomiting-2
+    flags: [ spreadBoost ]
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-vomiting-3
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 4
+      useMessageChance: true
+      excludeFlags: [ hidden ]
+      messages: [ virus-msg-vomiting-1, virus-msg-vomiting-2 ]
+    - minStage: 5
+      spreadRange: 1
+      boostedSpreadRange: 3
+      spreadFacing: true
+      scaleByPower: false
+      effects:
+      - !type:Vomit
+    - minStage: 5
+      requireFlags: [ blood ]
+      scaleByPower: false
+      effects:
+      - !type:ModifyBloodLevel
+        amount: -15
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: 2
+
+- type: virusSymptom
+  id: Choking
+  name: virus-symptom-choking-name
+  desc: virus-symptom-choking-desc
+  stealth: -1
+  stageSpeed: -1
+  transmission: -1
+  level: 6
+  severity: 3
+  delay: 20
+  messageChance: 15
+  cure: Tirimol
+  cureColor: "#FF8C00"
+  requiredOrgan: Lungs
+  thresholds:
+  - stat: StageSpeed
+    value: 8
+    desc: virus-threshold-choking-1
+    delay: 10
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-choking-2
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 2
+      useMessageChance: true
+      excludeFlags: [ hidden ]
+      messages: [ virus-msg-choking-1, virus-msg-choking-2 ]
+    - minStage: 3
+      maxStage: 4
+      excludeFlags: [ hidden ]
+      messages: [ virus-msg-choking-3, virus-msg-choking-4 ]
+    - minStage: 3
+      maxStage: 4
+      emote: Gasp
+      randomScale: 1, 2
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Asphyxiation: 3
+    - minStage: 5
+      messages: [ virus-msg-choking-5, virus-msg-choking-6 ]
+      popupType: LargeCaution
+      emote: Gasp
+      randomScale: 2, 4
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Asphyxiation: 4
+
+- type: virusSymptom
+  id: ARDS
+  name: virus-symptom-a-r-d-s-name
+  desc: virus-symptom-a-r-d-s-desc
+  stealth: -2
+  stageSpeed: -1
+  transmission: -2
+  level: 9
+  severity: 6
+  delay: 22
+  messageChance: 15
+  cure: DexalinPlus
+  cureColor: "#FF8C00"
+  requiredOrgan: Lungs
+  thresholds:
+  - stat: StageSpeed
+    value: 8
+    desc: virus-threshold-a-r-d-s-1
+    flags: [ chems ]
+  - stat: Transmission
+    value: 8
+    desc: virus-threshold-a-r-d-s-2
+    power: 2
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 2
+      useMessageChance: true
+      messages: [ virus-msg-a-r-d-s-1, virus-msg-a-r-d-s-2 ]
+    - minStage: 3
+      maxStage: 4
+      emote: Gasp
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Asphyxiation: 8
+    - minStage: 5
+      messages: [ virus-msg-a-r-d-s-3, virus-msg-a-r-d-s-4 ]
+      popupType: LargeCaution
+      emote: Gasp
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Asphyxiation: 12
+    - minStage: 4
+      requireFlags: [ chems ]
+      scaleByPower: false
+      addReagents:
+        Lexorin: 2
+        ChloralHydrate: 1
+
+- type: virusSymptom
+  id: Deafness
+  name: virus-symptom-deafness-name
+  desc: virus-symptom-deafness-desc
+  resistance: 1
+  stageSpeed: 1
+  transmission: -2
+  level: 4
+  severity: 4
+  delay: 52.5
+  messageChance: 100
+  cure: Psicodine
+  requiredOrgan: Ears
+  thresholds:
+  - stat: Resistance
+    value: 9
+    desc: virus-threshold-deafness-1
+    flags: [ permanent ]
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-deafness-2
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 3
+      maxStage: 4
+      excludeFlags: [ hidden ]
+      useMessageChance: true
+      messages: [ virus-msg-deafness-1, virus-msg-deafness-2 ]
+    - minStage: 5
+      excludeFlags: [ permanent ]
+      messages: [ virus-msg-deafness-3 ]
+      popupType: MediumCaution
+      tempComponents:
+        - type: Deaf
+      tempDuration: 30
+    components:
+    - minStage: 5
+      requireFlags: [ permanent ]
+      components:
+        - type: Deaf
+
+- type: virusSymptom
+  id: Disfiguration
+  name: virus-symptom-disfiguration-name
+  desc: virus-symptom-disfiguration-desc
+  stealth: 2
+  stageSpeed: 3
+  transmission: 1
+  level: 5
+  severity: 1
+  delay: 50
+  cure: Milk
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 3
+      maxStage: 4
+      useMessageChance: true
+      messages: [ virus-msg-disfiguration-1, virus-msg-disfiguration-2 ]
+    - minStage: 5
+      chance: 20
+      messages: [ virus-msg-disfiguration-3 ]
+    components:
+    - minStage: 5
+      components:
+        - type: VirusDisfigured
+
+- type: virusSymptom
+  id: SpontaneousCombustion
+  name: virus-symptom-spontaneous-combustion-name
+  desc: virus-symptom-spontaneous-combustion-desc
+  stageSpeed: -1
+  transmission: -2
+  level: 6
+  severity: 5
+  delay: 47.5
+  messageChance: 20
+  cure: Leporazine
+  thresholds:
+  - stat: StageSpeed
+    value: 4
+    desc: virus-threshold-spontaneous-combustion-1
+    power: 1.5
+  - stat: StageSpeed
+    value: 8
+    desc: virus-threshold-spontaneous-combustion-2
+    power: 2
+  - stat: Transmission
+    value: 8
+    desc: virus-threshold-spontaneous-combustion-3
+    flags: [ spreadBoost ]
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-spontaneous-combustion-4
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 3
+      excludeFlags: [ hidden ]
+      useMessageChance: true
+      messages: [ virus-msg-spontaneous-combustion-1, virus-msg-spontaneous-combustion-2, virus-msg-spontaneous-combustion-3 ]
+    - minStage: 4
+      maxStage: 4
+      messages: [ virus-msg-spontaneous-combustion-4 ]
+      popupType: LargeCaution
+      emote: Scream
+      effects:
+      - !type:Flammable
+        multiplier: 1
+      - !type:Ignite
+    - minStage: 5
+      messages: [ virus-msg-spontaneous-combustion-5 ]
+      popupType: LargeCaution
+      emote: Scream
+      effects:
+      - !type:Flammable
+        multiplier: 3
+      - !type:Ignite
+    - minStage: 4
+      requireFlags: [ spreadBoost ]
+      spreadRange: 2
+
+- type: virusSymptom
+  id: AlkaliPerspiration
+  name: virus-symptom-alkali-perspiration-name
+  desc: virus-symptom-alkali-perspiration-desc
+  stealth: 2
+  resistance: -2
+  stageSpeed: -2
+  transmission: -2
+  level: 9
+  severity: 6
+  delay: 60
+  messageChance: 100
+  cure: FrostOil
+  cureColor: "#FF4040"
+  thresholds:
+  - stat: Resistance
+    value: 9
+    desc: virus-threshold-alkali-perspiration-1
+    power: 2
+    delay: 90
+  - stat: StageSpeed
+    value: 8
+    desc: virus-threshold-alkali-perspiration-2
+    flags: [ bigBoom ]
+  - stat: Transmission
+    value: 8
+    desc: virus-threshold-alkali-perspiration-3
+    flags: [ chems ]
+  behavior: !type:AlkaliSymptom
+
+- type: virusSymptom
+  id: NecrotizingFasciitis
+  name: virus-symptom-necrotizing-fasciitis-name
+  desc: virus-symptom-necrotizing-fasciitis-desc
+  stealth: -2
+  resistance: -1
+  transmission: -1
+  level: 6
+  severity: 5
+  delay: 37.5
+  messageChance: 50
+  cure: Omnizine
+  cureColor: "#FF8C00"
+  thresholds:
+  - stat: Resistance
+    value: 7
+    desc: virus-threshold-necrotizing-fasciitis-1
+    flags: [ bleed ]
+  - stat: Transmission
+    value: 8
+    desc: virus-threshold-necrotizing-fasciitis-2
+    flags: [ pain ]
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 2
+      maxStage: 3
+      useMessageChance: true
+      messages: [ virus-msg-necrotizing-fasciitis-1, virus-msg-necrotizing-fasciitis-2 ]
+    - minStage: 4
+      messages: [ virus-msg-necrotizing-fasciitis-3, virus-msg-necrotizing-fasciitis-4 ]
+      popupType: MediumCaution
+      randomScale: 1, 1.6
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Slash: 6
+    - minStage: 4
+      requireFlags: [ bleed ]
+      effects:
+      - !type:ModifyBleed
+        amount: 2
+    - minStage: 4
+      requireFlags: [ pain ]
+      scaleByPower: false
+      effects:
+      - !type:MovementSpeedModifier
+        effectProto: VirusSlowdownStatusEffect
+        walkSpeedModifier: 0.6
+        sprintSpeedModifier: 0.6
+        time: 10
+        type: Add
+
+- type: virusSymptom
+  id: AutophagocytosisNecrosis
+  name: virus-symptom-autophagocytosis-necrosis-name
+  desc: virus-symptom-autophagocytosis-necrosis-desc
+  stealth: -2
+  resistance: -2
+  stageSpeed: 1
+  transmission: -2
+  level: 9
+  severity: 6
+  delay: 4.5
+  messageChance: 50
+  cure: Phalanximine
+  cureColor: "#FF4040"
+  thresholds:
+  - stat: StageSpeed
+    value: 7
+    desc: virus-threshold-autophagocytosis-necrosis-1
+    flags: [ chems ]
+  - stat: Stealth
+    value: 5
+    desc: virus-threshold-autophagocytosis-necrosis-2
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 2
+      maxStage: 3
+      excludeFlags: [ hidden ]
+      useMessageChance: true
+      messages: [ virus-msg-autophagocytosis-necrosis-1, virus-msg-autophagocytosis-necrosis-2 ]
+    - minStage: 4
+      useMessageChance: true
+      messages: [ virus-msg-autophagocytosis-necrosis-3, virus-msg-autophagocytosis-necrosis-4 ]
+      popupType: LargeCaution
+    - minStage: 4
+      randomScale: 1, 1.6
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Slash: 1.5
+            Cellular: 0.5
+    - minStage: 4
+      requireFlags: [ chems ]
+      scaleByPower: false
+      addReagents:
+        Lipolicide: 0.5
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectAnticoagulant
+        time: 10
+        type: Update
+
+- type: virusSymptom
+  id: Anticoagulant
+  name: virus-symptom-anticoagulant-name
+  desc: virus-symptom-anticoagulant-desc
+  stealth: 1
+  resistance: -1
+  stageSpeed: -3
+  level: 8
+  severity: 3
+  delay: 2
+  cure: TranexamicAcid
+  cureColor: "#FF8C00"
+  thresholds:
+  - stat: StageSpeed
+    value: 9
+    desc: virus-threshold-anticoagulant-1
+    flags: [ hemorrhage ]
+  - stat: Stealth
+    value: 3
+    desc: virus-threshold-anticoagulant-2
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 3
+      maxStage: 4
+      excludeFlags: [ hidden ]
+      chance: 2
+      messages: [ virus-msg-anticoagulant-1 ]
+    - minStage: 3
+      scaleByPower: false
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectAnticoagulant
+        time: 5
+        type: Update
+    - minStage: 4
+      requireFlags: [ hemorrhage ]
+      scaleByPower: false
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectHemorrhage
+        time: 5
+        type: Update
+
+- type: virusSymptom
+  id: Hypertension
+  name: virus-symptom-hypertension-name
+  desc: virus-symptom-hypertension-desc
+  stealth: -2
+  resistance: -1
+  stageSpeed: -1
+  transmission: -1
+  level: 9
+  severity: 6
+  delay: 52.5
+  cure: Ultravasculine
+  cureColor: "#FF4040"
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 2
+      maxStage: 4
+      useMessageChance: true
+      messages: [ virus-msg-hypertension-1, virus-msg-hypertension-2 ]
+    - minStage: 5
+      messages: [ virus-msg-hypertension-3 ]
+      popupType: LargeCaution
+      othersMessages: [ virus-msg-hypertension-4 ]
+      effects:
+      - !type:ModifyBleed
+        amount: 4
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: 6
+
+- type: virusSymptom
+  id: Narcolepsy
+  name: virus-symptom-narcolepsy-name
+  desc: virus-symptom-narcolepsy-desc
+  stealth: -1
+  resistance: -2
+  stageSpeed: -2
+  level: 4
+  severity: 4
+  delay: 57.5
+  cure: Ephedrine
+  cureColor: "#FFD700"
+  thresholds:
+  - stat: Transmission
+    value: 4
+    desc: virus-threshold-narcolepsy-1
+    flags: [ yawn ]
+  - stat: StageSpeed
+    value: 10
+    desc: virus-threshold-narcolepsy-2
+    power: 2
+    delay: 30
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 1
+      useMessageChance: true
+      messages: [ virus-msg-narcolepsy-1 ]
+    - minStage: 2
+      maxStage: 3
+      messages: [ virus-msg-narcolepsy-2, virus-msg-narcolepsy-3 ]
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 15
+        type: Add
+    - minStage: 4
+      emote: Yawn
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 30
+        type: Add
+    - minStage: 4
+      requireFlags: [ yawn ]
+      spreadRange: 6
+    - minStage: 5
+      chance: 30
+      messages: [ virus-msg-narcolepsy-4 ]
+      popupType: MediumCaution
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectForcedSleeping
+        time: 5
+        type: Add
+
+- type: virusSymptom
+  id: WeightLoss
+  name: virus-symptom-weight-loss-name
+  desc: virus-symptom-weight-loss-desc
+  resistance: 2
+  stageSpeed: -2
+  transmission: -2
+  level: 7
+  severity: 3
+  delay: 30
+  messageChance: 100
+  cure: Diphenhydramine
+  cureColor: "#FF8C00"
+  requiredOrgan: Stomach
+  thresholds:
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-weight-loss-1
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - maxStage: 3
+      excludeFlags: [ hidden ]
+      useMessageChance: true
+      messages: [ virus-msg-weight-loss-1, virus-msg-weight-loss-2 ]
+    - minStage: 4
+      excludeFlags: [ hidden ]
+      messages: [ virus-msg-weight-loss-3, virus-msg-weight-loss-4 ]
+    - minStage: 4
+      scaleByPower: false
+      hunger: -30
+
+- type: virusSymptom
+  id: Hyphema
+  name: virus-symptom-hyphema-name
+  desc: virus-symptom-hyphema-desc
+  resistance: -2
+  stageSpeed: -3
+  transmission: -2
+  level: 8
+  severity: 5
+  delay: 52.5
+  messageChance: 50
+  cure: Oculine
+  cureColor: "#FFD700"
+  requiredOrgan: Eyes
+  thresholds:
+  - stat: Resistance
+    value: 12
+    desc: virus-threshold-hyphema-1
+    flags: [ permanent ]
+  - stat: Stealth
+    value: 4
+    desc: virus-threshold-hyphema-2
+    flags: [ hidden ]
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 1
+      maxStage: 3
+      excludeFlags: [ hidden ]
+      useMessageChance: true
+      messages: [ virus-msg-hyphema-1, virus-msg-hyphema-2 ]
+    - minStage: 4
+      messages: [ virus-msg-hyphema-3 ]
+      popupType: MediumCaution
+      scaleByPower: false
+      effects:
+      - !type:EyeDamage
+        amount: 1
+    - minStage: 5
+      scaleByPower: false
+      effects:
+      - !type:EyeDamage
+        amount: 2
+    components:
+    - minStage: 5
+      requireFlags: [ permanent ]
+      components:
+        - type: PermanentBlindness
+
+- type: virusSymptom
+  id: VoiceChange
+  name: virus-symptom-voice-change-name
+  desc: virus-symptom-voice-change-desc
+  stealth: 2
+  resistance: -1
+  stageSpeed: -2
+  transmission: 2
+  level: 5
+  severity: 2
+  delay: 90
+  messageChance: 100
+  cure: Musiver
+  thresholds:
+  - stat: Transmission
+    value: 14
+    desc: virus-threshold-voice-change-1
+    flags: [ scramble ]
+  - stat: StageSpeed
+    value: 7
+    desc: virus-threshold-voice-change-2
+    delay: 45
+  - stat: Stealth
+    value: 3
+    desc: virus-threshold-voice-change-3
+    flags: [ hidden ]
+  behavior: !type:VoiceChangeSymptom
+    actions:
+    - minStage: 3
+      maxStage: 4
+      excludeFlags: [ hidden ]
+      useMessageChance: true
+      messages: [ virus-msg-voice-change-1, virus-msg-voice-change-2 ]
+    - minStage: 5
+      requireFlags: [ scramble ]
+      scaleByPower: false
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectScrambled
+        time: 120
+        type: Update
+
+- type: virusSymptom
+  id: DormantDNAActivator
+  name: virus-symptom-dormant-d-n-a-activator-name
+  desc: virus-symptom-dormant-d-n-a-activator-desc
+  stealth: -2
+  resistance: -3
+  transmission: -3
+  level: 7
+  severity: 4
+  delay: 45
+  messageChance: 50
+  cure: Doxarubixadone
+  cureColor: "#FF8C00"
+  thresholds:
+  - stat: Resistance
+    value: 8
+    desc: virus-threshold-dormant-d-n-a-activator-1
+    descriptionOnly: true
+  - stat: Resistance
+    value: 14
+    desc: virus-threshold-dormant-d-n-a-activator-2
+    flags: [ noReset ]
+  - stat: StageSpeed
+    value: 10
+    desc: virus-threshold-dormant-d-n-a-activator-3
+    delay: 22.5
+  - stat: Stealth
+    value: 5
+    desc: virus-threshold-dormant-d-n-a-activator-4
+    flags: [ negativeOnly ]
+  behavior: !type:MutationSymptom
+    messages: [ virus-msg-dormant-d-n-a-activator-1, virus-msg-dormant-d-n-a-activator-2 ]
+    positive:
+    - - type: NightVision
+    - - type: PressureImmunity
+    negative:
+    - - type: Clumsy
+    - - type: OwOAccent
+    - - type: StutteringAccent
+    - - type: BackwardsAccent
+    - - type: FrontalLisp
+    - - type: LightweightDrunk
+
+- type: virusSymptom
+  id: FacialHypertrichosis
+  name: virus-symptom-facial-hypertrichosis-name
+  desc: virus-symptom-facial-hypertrichosis-desc
+  resistance: 3
+  stageSpeed: 2
+  transmission: 1
+  level: 5
+  severity: 1
+  delay: 27
+  cure: Mannitol
+  behavior: !type:AppearanceSymptom
+    mode: Beard
+    actions:
+    - maxStage: 2
+      useMessageChance: true
+      messages: [ virus-msg-facial-hypertrichosis-1 ]
+
+- type: virusSymptom
+  id: Alopecia
+  name: virus-symptom-alopecia-name
+  desc: virus-symptom-alopecia-desc
+  resistance: 1
+  stageSpeed: 2
+  transmission: 2
+  level: 5
+  severity: 1
+  delay: 67.5
+  messageChance: 50
+  cure: Saline
+  cureColor: "#FFD700"
+  behavior: !type:AppearanceSymptom
+    mode: Alopecia
+    actions:
+    - maxStage: 2
+      useMessageChance: true
+      messages: [ virus-msg-alopecia-1, virus-msg-alopecia-2 ]
+
+- type: virusSymptom
+  id: Polyvitiligo
+  name: virus-symptom-polyvitiligo-name
+  desc: virus-symptom-polyvitiligo-desc
+  stealth: -1
+  resistance: 3
+  stageSpeed: 1
+  transmission: 2
+  level: 5
+  severity: 1
+  delay: 10.5
+  cure: TableSalt
+  behavior: !type:AppearanceSymptom
+    mode: Polyvitiligo
+    actions:
+    - maxStage: 4
+      useMessageChance: true
+      messages: [ virus-msg-polyvitiligo-1, virus-msg-polyvitiligo-2 ]
+
+- type: virusSymptom
+  id: EternalYouth
+  name: virus-symptom-eternal-youth-name
+  desc: virus-symptom-eternal-youth-desc
+  stealth: 3
+  resistance: 4
+  stageSpeed: 4
+  transmission: -4
+  level: 6
+  delay: 37.5
+  messageChance: 100
+  immunityProof: true
+  behavior: !type:AppearanceSymptom
+    mode: Youth
+    actions:
+    - useMessageChance: true
+      messages: [ virus-msg-eternal-youth-1, virus-msg-eternal-youth-2 ]
+      popupType: Small
+
+- type: virusSymptom
+  id: SelfRespiration
+  name: virus-symptom-self-respiration-name
+  desc: virus-symptom-self-respiration-desc
+  stealth: 1
+  resistance: -3
+  stageSpeed: -3
+  transmission: -4
+  level: 7
+  messageChance: 3
+  cure: Spaceacilin
+  requiredOrgan: Lungs
+  thresholds:
+  - stat: Resistance
+    value: 8
+    desc: virus-threshold-self-respiration-1
+    flags: [ blood ]
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 4
+      scaleByPower: false
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Asphyxiation: -5
+    - minStage: 4
+      requireFlags: [ blood ]
+      scaleByPower: false
+      effects:
+      - !type:ModifyBloodLevel
+        amount: 1
+    - minStage: 4
+      useMessageChance: true
+      messages: [ virus-msg-self-respiration-1, virus-msg-self-respiration-2 ]
+      popupType: Small
+
+- type: virusSymptom
+  id: MindRestoration
+  name: virus-symptom-mind-restoration-name
+  desc: virus-symptom-mind-restoration-desc
+  stealth: -1
+  resistance: -2
+  stageSpeed: 1
+  transmission: -3
+  level: 6
+  delay: 7.5
+  cure: Spaceacilin
+  thresholds:
+  - stat: Resistance
+    value: 6
+    desc: virus-threshold-mind-restoration-1
+    flags: [ brain ]
+  - stat: Resistance
+    value: 9
+    desc: virus-threshold-mind-restoration-2
+    power: 2
+  - stat: Transmission
+    value: 8
+    desc: virus-threshold-mind-restoration-3
+    flags: [ alcohol ]
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 3
+      scaleByPower: false
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        time: 5
+        type: Remove
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectShuffle
+        time: 5
+        type: Remove
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrunk
+        time: 5
+        type: Remove
+    - minStage: 4
+      requireFlags: [ brain ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: -1
+    - minStage: 4
+      requireFlags: [ alcohol ]
+      scaleByPower: false
+      removeReagents:
+        Ethanol: 3
+    - minStage: 4
+      chance: 3
+      messages: [ virus-msg-mind-restoration-1 ]
+      popupType: Small
+
+- type: virusSymptom
+  id: SensoryRestoration
+  name: virus-symptom-sensory-restoration-name
+  desc: virus-symptom-sensory-restoration-desc
+  resistance: 1
+  stageSpeed: -2
+  transmission: 2
+  level: 3
+  messageChance: 7
+  cure: Spaceacilin
+  behavior: !type:StagedSymptom
+    actions:
+    - minStage: 4
+      scaleByPower: false
+      effects:
+      - !type:EyeDamage
+        amount: -1
+    - minStage: 4
+      useMessageChance: true
+      messages: [ virus-msg-sensory-restoration-1, virus-msg-sensory-restoration-2 ]
+      popupType: Small
+
+- type: virusSymptom
+  id: StarlightCondensation
+  name: virus-symptom-starlight-condensation-name
+  desc: virus-symptom-starlight-condensation-desc
+  stealth: -1
+  resistance: -2
+  transmission: 1
+  level: 8
+  messageChance: 20
+  cure: Spaceacilin
+  thresholds:
+  - stat: StageSpeed
+    value: 6
+    desc: virus-threshold-starlight-condensation-1
+    power: 2
+  - stat: Transmission
+    value: 6
+    desc: virus-threshold-starlight-condensation-2
+    flags: [ noPenalty ]
+  behavior: !type:StarlightHealSymptom
+    passiveMessage: virus-msg-starlight-condensation-1
+
+- type: virusSymptom
+  id: Toxolysis
+  name: virus-symptom-toxolysis-name
+  desc: virus-symptom-toxolysis-desc
+  resistance: -2
+  stageSpeed: 2
+  transmission: -2
+  level: 7
+  messageChance: 20
+  cure: Spaceacilin
+  requiredOrgan: Heart
+  thresholds:
+  - stat: Resistance
+    value: 7
+    desc: virus-threshold-toxolysis-1
+    power: 2
+  - stat: StageSpeed
+    value: 6
+    desc: virus-threshold-toxolysis-2
+    flags: [ nourish ]
+  behavior: !type:ToxolysisSymptom
+
+- type: virusSymptom
+  id: MetabolicBoost
+  name: virus-symptom-metabolic-boost-name
+  desc: virus-symptom-metabolic-boost-desc
+  stealth: -1
+  resistance: -2
+  stageSpeed: 2
+  transmission: 1
+  level: 7
+  messageChance: 20
+  cure: Spaceacilin
+  requiredOrgan: Stomach
+  thresholds:
+  - stat: Stealth
+    value: 3
+    desc: virus-threshold-metabolic-boost-1
+    flags: [ reducedHunger ]
+  - stat: StageSpeed
+    value: 10
+    desc: virus-threshold-metabolic-boost-2
+    flags: [ triple ]
+  behavior: !type:MetabolicBoostSymptom
+
+- type: virusSymptom
+  id: NocturnalRegeneration
+  name: virus-symptom-nocturnal-regeneration-name
+  desc: virus-symptom-nocturnal-regeneration-desc
+  stealth: 2
+  resistance: -1
+  stageSpeed: -2
+  transmission: -1
+  level: 6
+  messageChance: 20
+  cure: Spaceacilin
+  thresholds:
+  - stat: StageSpeed
+    value: 8
+    desc: virus-threshold-nocturnal-regeneration-1
+    power: 2
+  behavior: !type:DarknessHealSymptom
+    passiveMessage: virus-msg-nocturnal-regeneration-1
+
+- type: virusSymptom
+  id: RegenerativeComa
+  name: virus-symptom-regenerative-coma-name
+  desc: virus-symptom-regenerative-coma-desc
+  resistance: 2
+  stageSpeed: -3
+  transmission: -2
+  level: 8
+  messageChance: 20
+  cure: Spaceacilin
+  thresholds:
+  - stat: Stealth
+    value: 2
+    desc: virus-threshold-regenerative-coma-1
+    flags: [ deathgasp ]
+  - stat: Resistance
+    value: 4
+    desc: virus-threshold-regenerative-coma-2
+    descriptionOnly: true
+  - stat: StageSpeed
+    value: 7
+    desc: virus-threshold-regenerative-coma-3
+    power: 1.5
+  behavior: !type:ComaHealSymptom
+    passiveMessage: virus-msg-regenerative-coma-1
+
+- type: virusSymptom
+  id: TissueHydration
+  name: virus-symptom-tissue-hydration-name
+  desc: virus-symptom-tissue-hydration-desc
+  resistance: -1
+  transmission: 1
+  level: 4
+  messageChance: 20
+  cure: Spaceacilin
+  requiredOrgan: Liver
+  thresholds:
+  - stat: Resistance
+    value: 5
+    desc: virus-threshold-tissue-hydration-1
+    flags: [ efficient ]
+  - stat: StageSpeed
+    value: 7
+    desc: virus-threshold-tissue-hydration-2
+    power: 2
+  behavior: !type:WaterHealSymptom
+    passiveMessage: virus-msg-tissue-hydration-1
+
+- type: virusSymptom
+  id: PlasmaFixation
+  name: virus-symptom-plasma-fixation-name
+  desc: virus-symptom-plasma-fixation-desc
+  resistance: 3
+  stageSpeed: -2
+  transmission: -2
+  level: 8
+  messageChance: 20
+  cure: Spaceacilin
+  requiredOrgan: Liver
+  thresholds:
+  - stat: Transmission
+    value: 6
+    desc: virus-threshold-plasma-fixation-1
+    flags: [ fastTemperature ]
+  - stat: StageSpeed
+    value: 7
+    desc: virus-threshold-plasma-fixation-2
+    power: 2
+  behavior: !type:PlasmaHealSymptom
+    passiveMessage: virus-msg-plasma-fixation-1
+
+- type: virusSymptom
+  id: RadioactiveResonance
+  name: virus-symptom-radioactive-resonance-name
+  desc: virus-symptom-radioactive-resonance-desc
+  stealth: -1
+  resistance: -2
+  stageSpeed: 2
+  transmission: -3
+  level: 7
+  messageChance: 20
+  cure: Spaceacilin
+  thresholds:
+  - stat: Resistance
+    value: 7
+    desc: virus-threshold-radioactive-resonance-1
+    power: 2
+  behavior: !type:RadiationHealSymptom
+    passiveMessage: virus-msg-radioactive-resonance-1
+
+- type: virusSymptom
+  id: AggressiveHealing
+  name: virus-symptom-aggressive-healing-name
+  desc: virus-symptom-aggressive-healing-desc
+  stealth: -4
+  resistance: 1
+  transmission: -1
+  level: 5
+  severity: 1
+  messageChance: 20
+  cure: Spaceacilin
+  thresholds:
+  - stat: Severity
+    value: 2
+    desc: virus-threshold-aggressive-healing-1
+    descriptionOnly: true
+  behavior: !type:AggressiveHealSymptom
+
+- type: virusSymptom
+  id: MutatedRegeneration
+  name: virus-symptom-mutated-regeneration-name
+  desc: virus-symptom-mutated-regeneration-desc
+  stealth: 1
+  resistance: -3
+  stageSpeed: -4
+  transmission: -4
+  level: 9
+  messageChance: 20
+  cure: Spaceacilin
+  thresholds:
+  - stat: Resistance
+    value: 9
+    desc: virus-threshold-mutated-regeneration-1
+    power: 1.5
+  - stat: StageSpeed
+    value: 6
+    desc: virus-threshold-mutated-regeneration-2
+    power: 2
+  behavior: !type:GeneticHealSymptom
+
+- type: virusSymptom
+  id: Thermoregulation
+  name: virus-symptom-thermoregulation-name
+  desc: virus-symptom-thermoregulation-desc
+  resistance: 1
+  stageSpeed: -2
+  level: 4
+  cure: Spaceacilin
+  thresholds:
+  - stat: Resistance
+    value: 8
+    desc: virus-threshold-thermoregulation-1
+    power: 2
+  behavior: !type:ThermoregulationSymptom
+
+- type: virusSymptom
+  id: NecroticMetabolism
+  name: virus-symptom-necrotic-metabolism-name
+  desc: virus-symptom-necrotic-metabolism-desc
+  stealth: 2
+  resistance: -2
+  stageSpeed: 1
+  level: 3
+  immunityProof: true
+  processDead: true
+
+- type: virusSymptom
+  id: InorganicBiology
+  name: virus-symptom-inorganic-biology-name
+  desc: virus-symptom-inorganic-biology-desc
+  stealth: -1
+  resistance: 4
+  stageSpeed: -2
+  transmission: 3
+  level: 3
+  immunityProof: true
+  inorganic: true
+
+- type: virusSymptom
+  id: ViralSelfAdaptation
+  name: virus-symptom-viral-self-adaptation-name
+  desc: virus-symptom-viral-self-adaptation-desc
+  stealth: 3
+  resistance: 5
+  stageSpeed: -3
+  level: 4
+
+- type: virusSymptom
+  id: ViralEvolutionaryAcceleration
+  name: virus-symptom-viral-evolutionary-acceleration-name
+  desc: virus-symptom-viral-evolutionary-acceleration-desc
+  stealth: -2
+  resistance: -3
+  stageSpeed: 5
+  transmission: 3
+  level: 4

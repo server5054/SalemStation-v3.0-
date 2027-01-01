@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Humanoid form
+
+- type: entity
+  parent: BaseAction
+  id: ActionWerewolfTransform
+  name: Unleash the beast
+  description: Give in to the curse and turn into your werewolf form. Drains half of your hunger.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 90
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Goobstation/Mobs/Werewolf/werewolf.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:WerewolfTransformEvent {}
+
+# Wolf form
+
+- type: entity
+  parent: BaseAction
+  id: ActionWerewolfRevert
+  name: Return to humanity
+  description: Calm the beast and return to your humanoid form. Drains all of your hunger.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 90
+    itemIconStyle: NoItem
+    icon:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: full
+  - type: InstantAction
+    event: !type:WerewolfRevertEvent {}
+
+- type: entity
+  parent: BaseAction
+  id: ActionWerewolfPounce
+  name: Pounce
+  description: Leap up to 10 tiles in a direction of your choosing.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 10
+    itemIconStyle: NoItem
+    icon:
+      sprite: Interface/Actions/jump.rsi
+      state: icon
+  - type: TargetAction
+    range: 10
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:WerewolfPounceEvent {}
+
+- type: entity
+  parent: BaseAction
+  id: ActionWerewolfToss
+  name: Toss
+  description: Grab someone or something next to you and toss it 12 tiles away.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 30
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Goobstation/Actions/slashericons.rsi
+      state: RelentlessGrab
+  - type: TargetAction
+    range: 1.5
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:WerewolfTossEvent {}
+
+- type: entity
+  parent: BaseAction
+  id: ActionWerewolfThrash
+  name: Thrash
+  description: Flail around wildly, knocking down and mauling everything next to you. Any cuffs on you drop to the floor, unless they are silver.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 60
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    icon:
+      sprite: _Goobstation/Actions/slashericons.rsi
+      state: StaggerArea
+  - type: InstantAction
+    event: !type:WerewolfThrashEvent {}
+
+- type: entity
+  parent: BaseAction
+  id: ActionWerewolfHowl
+  name: Howl
+  description: Release a primal howl that blasts everything within 4 tiles 6 tiles away from you.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 30
+    itemIconStyle: NoItem
+    icon: Interface/Actions/scream.png
+  - type: InstantAction
+    event: !type:WerewolfHowlEvent {}
+
+- type: entity
+  parent: BaseAction
+  id: ActionWerewolfBestowCurse
+  name: Bestow curse
+  description: Spend 15 seconds bestowing the curse of lycanthropy on a humanoid next to you. You can only curse five people.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 120
+    itemIconStyle: NoItem
+    icon: Interface/Actions/blight.png
+  - type: TargetAction
+    range: 1.5
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - HumanoidAppearance
+    blacklist:
+      components:
+      - LycanthropyImmune
+    event: !type:WerewolfBestowCurseEvent {}

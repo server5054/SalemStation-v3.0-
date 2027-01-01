@@ -8,13 +8,17 @@ using Content.Goobstation.Common.Clothing;
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
+using Content.Shared.CovenIllusion;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
+using Robust.Shared.GameStates;
+using Robust.Shared.Map;
 using Robust.Shared.Serialization.TypeSerializers.Implementations;
 using Robust.Shared.Utility;
 using static Robust.Client.GameObjects.SpriteComponent;
@@ -53,6 +57,9 @@ public sealed class ClientClothingSystem : ClothingSystem
     [Dependency] private readonly InventorySystem _inventorySystem = default!;
     [Dependency] private readonly DisplacementMapSystem _displacement = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private readonly IPlayerManager _players = default!;
+    private readonly Dictionary<EntityUid, Dictionary<string, EntityUid>> _glamourVisuals = new();
+    private EntityUid? _lastViewer;
 
     public override void Initialize()
     {
@@ -64,6 +71,75 @@ public sealed class ClientClothingSystem : ClothingSystem
         SubscribeLocalEvent<InventoryComponent, VisualsChangedEvent>(OnVisualsChanged);
         SubscribeLocalEvent<SpriteComponent, DidUnequipEvent>(OnDidUnequip);
         SubscribeLocalEvent<InventoryComponent, AppearanceChangeEvent>(OnAppearanceUpdate);
+        SubscribeLocalEvent<CovenGlamourComponent, AfterAutoHandleStateEvent>(OnGlamourState);
+        SubscribeLocalEvent<CovenGlamourComponent, ComponentShutdown>(OnGlamourShutdown);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        if (_lastViewer == _players.LocalEntity)
+            return;
+
+        _lastViewer = _players.LocalEntity;
+        foreach (var uid in _glamourVisuals.Keys)
+            RefreshGlamourSlots(uid);
+    }
+
+    private void OnGlamourState(Entity<CovenGlamourComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        ClearGlamour(ent.Owner);
+        var visuals = new Dictionary<string, EntityUid>();
+        foreach (var (slot, prototype) in ent.Comp.Clothing)
+            visuals[slot] = EntityManager.SpawnEntity(prototype, MapCoordinates.Nullspace);
+        _glamourVisuals[ent.Owner] = visuals;
+        RefreshGlamourSlots(ent.Owner);
+    }
+
+    private void OnGlamourShutdown(EntityUid uid, CovenGlamourComponent component, ref ComponentShutdown args)
+    {
+        ClearGlamour(uid);
+    }
+
+    private void ClearGlamour(EntityUid uid)
+    {
+        if (!_glamourVisuals.Remove(uid, out var visuals))
+            return;
+
+        foreach (var (slot, dummy) in visuals)
+        {
+            ClearSlotLayers(uid, slot);
+            EntityManager.DeleteEntity(dummy);
+            if (!TerminatingOrDeleted(uid) && _inventorySystem.TryGetSlotEntity(uid, slot, out var item))
+                RenderEquipment(uid, item.Value, slot);
+        }
+    }
+
+    private void RefreshGlamourSlots(EntityUid uid)
+    {
+        if (!_glamourVisuals.TryGetValue(uid, out var visuals))
+            return;
+
+        foreach (var (slot, dummy) in visuals)
+        {
+            ClearSlotLayers(uid, slot);
+            if (_players.LocalEntity != uid)
+                RenderEquipment(uid, dummy, slot);
+            else if (_inventorySystem.TryGetSlotEntity(uid, slot, out var item))
+                RenderEquipment(uid, item.Value, slot);
+        }
+    }
+
+    private void ClearSlotLayers(EntityUid uid, string slot)
+    {
+        if (!TryComp<SpriteComponent>(uid, out var sprite) ||
+            !TryComp<InventorySlotsComponent>(uid, out var slots) ||
+            !slots.VisualLayerKeys.TryGetValue(slot, out var layers))
+            return;
+
+        foreach (var layer in layers)
+            _sprite.RemoveLayer((uid, sprite), layer);
+        layers.Clear();
     }
 
     private void OnAppearanceUpdate(EntityUid uid, InventoryComponent component, ref AppearanceChangeEvent args)
@@ -96,6 +172,7 @@ public sealed class ClientClothingSystem : ClothingSystem
         {
             RenderEquipment(uid, item, slot.Name, inventoryComponent);
         }
+        RefreshGlamourSlots(uid);
     }
 
     private void OnGetVisuals(EntityUid uid, ClothingComponent item, GetEquipmentVisualsEvent args)
@@ -208,6 +285,9 @@ public sealed class ClientClothingSystem : ClothingSystem
             _sprite.RemoveLayer(entity.AsNullable(), layer);
         }
         revealedLayers.Clear();
+        if (_glamourVisuals.TryGetValue(entity.Owner, out var visuals) &&
+            _players.LocalEntity != entity.Owner && visuals.TryGetValue(args.Slot, out var dummy))
+            RenderEquipment(entity.Owner, dummy, args.Slot);
     }
 
     public void InitClothing(EntityUid uid, InventoryComponent component)
@@ -220,6 +300,7 @@ public sealed class ClientClothingSystem : ClothingSystem
         {
             RenderEquipment(uid, item, slot.Name, component, sprite);
         }
+        RefreshGlamourSlots(uid);
     }
 
     protected override void OnGotEquipped(EntityUid uid, ClothingComponent component, GotEquippedEvent args)
@@ -233,6 +314,14 @@ public sealed class ClientClothingSystem : ClothingSystem
         InventoryComponent? inventory = null, SpriteComponent? sprite = null, ClothingComponent? clothingComponent = null,
         InventorySlotsComponent? inventorySlots = null)
     {
+        if (_players.LocalEntity != equipee &&
+            _glamourVisuals.TryGetValue(equipee, out var visuals) &&
+            visuals.TryGetValue(slot, out var dummy))
+        {
+            equipment = dummy;
+            clothingComponent = null;
+        }
+
         if (!Resolve(equipee, ref inventory, ref sprite, ref inventorySlots) ||
            !Resolve(equipment, ref clothingComponent, false))
         {

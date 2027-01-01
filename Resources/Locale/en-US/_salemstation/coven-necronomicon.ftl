@@ -1,0 +1,9 @@
+coven-necronomicon-radio = The Necronomicon empowers {$name}!
+coven-smite-invalid = You cannot smite that target.
+coven-broadcast-title = False Broadcast
+coven-broadcast-sender = Apparent sender (up to 80 characters)
+coven-broadcast-sender-placeholder = Enter a sender
+coven-broadcast-message = Announcement (up to 500 characters)
+coven-broadcast-send = Broadcast
+coven-broadcast-invalid = Enter a sender (up to 80 characters) and a message (up to 500 characters).
+coven-broadcast-cooldown = Your false broadcast is not ready yet.

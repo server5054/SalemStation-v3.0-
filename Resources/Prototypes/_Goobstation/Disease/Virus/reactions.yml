@@ -1,0 +1,126 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: reaction
+  id: VirusFood
+  reactants:
+    Water:
+      amount: 1
+    Milk:
+      amount: 1
+  products:
+    VirusFood: 2
+
+- type: reaction
+  id: MutagenicAgar
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    VirusFood:
+      amount: 1
+  products:
+    MutagenicAgar: 1
+
+- type: reaction
+  id: SucroseAgar
+  reactants:
+    Sugar:
+      amount: 1
+    MutagenicAgar:
+      amount: 1
+  products:
+    SucroseAgar: 2
+
+- type: reaction
+  id: SucroseAgarSaline
+  reactants:
+    Saline:
+      amount: 1
+    MutagenicAgar:
+      amount: 1
+  products:
+    SucroseAgar: 2
+
+- type: reaction
+  id: VirusRations
+  reactants:
+    Synaptizine:
+      amount: 1
+    VirusFood:
+      amount: 1
+  products:
+    VirusRations: 1
+
+- type: reaction
+  id: VirusPlasma
+  reactants:
+    Plasma:
+      amount: 1
+    VirusFood:
+      amount: 1
+  products:
+    VirusPlasma: 1
+
+- type: reaction
+  id: WeakVirusPlasma
+  reactants:
+    Synaptizine:
+      amount: 1
+    VirusPlasma:
+      amount: 1
+  products:
+    WeakVirusPlasma: 2
+
+- type: reaction
+  id: DecayingUraniumGel
+  reactants:
+    Uranium:
+      amount: 1
+    VirusFood:
+      amount: 1
+  products:
+    DecayingUraniumGel: 1
+
+- type: reaction
+  id: UnstableUraniumGel
+  reactants:
+    Uranium:
+      amount: 5
+    VirusPlasma:
+      amount: 1
+  products:
+    UnstableUraniumGel: 1
+
+- type: reaction
+  id: StableUraniumGelGold
+  reactants:
+    Uranium:
+      amount: 10
+    Gold:
+      amount: 10
+    Plasma:
+      amount: 1
+  products:
+    StableUraniumGel: 1
+
+- type: reaction
+  id: StableUraniumGelSilver
+  reactants:
+    Uranium:
+      amount: 10
+    Silver:
+      amount: 10
+    Plasma:
+      amount: 1
+  products:
+    StableUraniumGel: 1
+
+# /tg/ uses wittel, which doesn't exist here; artifexium stands in.
+- type: reaction
+  id: ExoticAgar
+  reactants:
+    MutagenicAgar:
+      amount: 5
+    Artifexium:
+      amount: 1
+  products:
+    ExoticAgar: 2

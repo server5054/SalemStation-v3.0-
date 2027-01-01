@@ -1,0 +1,500 @@
+# from Nyanotrasen\Entities\Clothing\Belt\belts.yml
+- type: entity
+  parent: ClothingBeltStorageBase
+  id: ClothingBeltMantis
+  name: psionic mantis' belt # DeltaV - Rename Forensic Mantis to Psionic Mantis
+  description: Perfect for storing all of your equipment.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Belt/mantis_belt.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Belt/mantis_belt.rsi
+  - type: Storage
+    whitelist:
+      tags:
+        - Document
+        - Flashlight
+        - ForensicBeltEquip
+        - HandLabeler
+        - Sidearm
+        - Folder
+
+# from Nyanotrasen\Entities\Clothing\Head\hardsuit-helmets.yml
+- type: entity
+  parent: ClothingHeadHelmetHardsuitRd
+  id: ClothingHeadHelmetHardsuitMystagogue
+  categories: [ HideSpawnMenu ]
+  name: mystagogue's hardsuit helmet
+  description: Lightweight hardsuit helmet that has a galaxy-first psionic passthrough system.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Head/Hardsuits/rd.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Head/Hardsuits/rd.rsi
+  - type: PointLight
+    color: "#d6adff"
+  - type: PsionicallyInsulative
+    allowsPsionicUsage: true
+  - type: GuideHelp
+    guides:
+    - Psionics
+
+# from Nyanotrasen\Entities\Clothing\Head\hats.yml
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretMysta
+  name: mystagogue's beret
+  description: A purple beret with a blue epistemics emblem. Mystical and stylish.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Head/Hats/beret_mysta.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Head/Hats/beret_mysta.rsi
+
+# from Nyanotrasen\Entities\Clothing\Head\hats.yml
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatFezMantis
+  name: psionic mantis' fez # DeltaV - Rename Forensic Mantis to Psionic Mantis
+  description: A fine red fez with a gold tassel.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Head/Hats/mantis_fez.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Head/Hats/mantis_fez.rsi
+
+# from Nyanotrasen\Entities\Clothing\Head\hats.yml
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHoodMysta
+  name: mystagogue's muffin cap # Delta V - Mystagogue new hat
+  description: Contrary to its silly name, it's actually a symbol of great academic achievement.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Head/Hats/mysta.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Head/Hats/mysta.rsi
+
+# from Nyanotrasen\Entities\Clothing\Neck\mantles.yml
+- type: entity
+  parent: ClothingNeckMantleRD
+  id: ClothingNeckMantleMystagogue
+  name: mystagogue's mantle
+
+# from Nyanotrasen\Entities\Clothing\OuterClothing\coats.yml
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatMantis
+  name: psionic mantis' jacket # DeltaV - Rename Forensic Mantis to Psionic Mantis
+  description: Modeled after an ancient infantry uniform, this jacket may guard you against the unknown in your journey for the truth.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/OuterClothing/Coats/mantis_jacket.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/OuterClothing/Coats/mantis_jacket.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.8
+  - type: TemperatureProtection
+    coolingCoefficient: 0.3
+
+# from Nyanotrasen\Entities\Clothing\OuterClothing\coats.yml
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterCoatRndMysta
+  name: mystagogue lab coat # Delta V - Mystagogue new coat
+  description: Similar to the standard model but with more purple and gold. # Delta V - Mystagogue new coat
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/OuterClothing/Coats/mystacoat.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/OuterClothing/Coats/mystacoat.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Caustic: 0.75
+
+# from Nyanotrasen\Entities\Clothing\OuterClothing\hardsuits.yml
+- type: entity
+  parent: ClothingOuterHardsuitRd
+  id: ClothingOuterHardsuitMystagogue
+  name: mystagogue's hardsuit
+  description: A heavy-duty hardsuit specialized for research that includes a built-in psionic one-way nullification system in the helmet and a detection system in the core suit. Modified bluespace embedded into the plating allows it to be folded into a smaller space than one would expect.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/OuterClothing/Hardsuits/rd.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/OuterClothing/Hardsuits/rd.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitMystagogue
+  - type: MetapsionicPulsePower # The suit gives the ability to pulse and seek psionic energies.
+
+# from Nyanotrasen\Entities\Clothing\OuterClothing\hardsuits.yml
+- type: entity
+  parent: [ClothingOuterHardsuitMystagogue, ClothingOuterStorageFoldableBaseOpened]
+  id: ClothingOuterHardsuitMystagogueLabcoat
+  name: mystagogue's hardsuit
+  components:
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot
+      toggleable-under-clothing: !type:ContainerSlot {}
+      storagebase: !type:Container
+
+# from Nyanotrasen\Entities\Clothing\OuterClothing\wintercoats.yml
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterWinterCoatMantis
+  name: psionic mantis' winter coat # DeltaV - Rename Forensic Mantis to Psionic Mantis
+  description: Solve cold cases in style.
+  components:
+    - type: Sprite
+      sprite: Nyanotrasen/Clothing/OuterClothing/WinterCoats/mantis_winter_coat.rsi
+    - type: Clothing
+      sprite: Nyanotrasen/Clothing/OuterClothing/WinterCoats/mantis_winter_coat.rsi
+
+# from Nyanotrasen\Entities\Clothing\OuterClothing\wintercoats.yml
+- type: entity
+  parent: ClothingOuterWinterRD
+  id: ClothingOuterWinterMystagogue
+  name: mystagogue's winter coat
+
+# from Nyanotrasen\Entities\Clothing\Shoes\boots.yml
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesBootsMantis
+  name: psionic mantis' boots # DeltaV - Rename Forensic Mantis to Psionic Mantis
+  description: Soft, comfortable, and good for rough terrain.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Shoes/Boots/mantis_boots.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Shoes/Boots/mantis_boots.rsi
+
+# from Nyanotrasen\Entities\Clothing\Uniforms\jumpsuits.yml
+- type: entity
+  parent: ClothingUniformJumpskirtResearchDirector
+  id: ClothingUniformJumpskirtMystagogue
+  name: mystagogue's turtleneck
+  description: It's a turtleneck worn by those with the holy aura to achieve the role of Mystagogue. You can practically feel the psychic energies radiating from this thing, not to mention the actual radiation.
+
+# from Nyanotrasen\Entities\Clothing\Uniforms\jumpsuits.yml
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitMantis
+  name: psionic mantis' uniform # DeltaV - Rename Forensic Mantis to Psionic Mantis
+  description: Modeled after an ancient infantry uniform, this uniform has superior mobility for tense situations.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/mantis_uniform.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/mantis_uniform.rsi
+
+# from Nyanotrasen\Entities\Clothing\Uniforms\jumpsuits.yml
+- type: entity
+  parent: ClothingUniformJumpsuitResearchDirector
+  id: ClothingUniformJumpsuitMystagogue
+  name: mystagogue's turtleneck
+  description: It's a turtleneck worn by those with the holy aura to achieve the role of Mystagogue. You can practically feel the psychic energies radiating from this thing, not to mention the actual radiation.
+
+# from Nyanotrasen\Entities\Clothing\Uniforms\jumpsuits.yml
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformSkirtMantis
+  name: psionic mantis' jumpskirt # DeltaV - Rename Forensic Mantis to Psionic Mantis
+  description: Adapted from an ancient infantry uniform, this jumpskirt has superior mobility for tense situations.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpskirt/mantis_jumpskirt.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpskirt/mantis_jumpskirt.rsi
+
+# from Nyanotrasen\Entities\Objects\Misc\paper.yml
+- type: entity
+  name: psionic mantis' seal # DeltaV - Rename Forensic Mantis to Psionic Mantis
+  parent: RubberStampBase
+  id: RubberStampMantis
+  suffix: DO NOT MAP
+  description: An old-fashioned seal for marking important documents, made of polished bronze.
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-mantis
+    stampedColor: "#777777"
+    stampState: "paper_stamp-mantis"
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Misc/bureaucracy.rsi
+    state: stamp-mantis
+  - type: Tag
+    tags:
+      - ForensicBeltEquip
+
+# from Nyanotrasen\Entities\Objects\Specific\Chapel\bibles.yml
+- type: entity
+  parent: Bible
+  id: BibleMystagogue
+  name: book of mysteries
+  description: The mystagogue's holy book.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Specific/Chapel/holylight.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: Nyanotrasen/Objects/Specific/Chapel/holylight.rsi
+  - type: Spellbook
+    spellActions:
+      ActionForceWallBookOfMysteries: null
+  - type: Tag
+    tags:
+    - HighRiskItem
+    - Spellbook
+  - type: StealTarget
+    stealGroup: BibleMystagogue
+
+# from Nyanotrasen\Entities\Objects\Weapons\Melee\knives.yml
+- type: entity
+  parent: CombatKnife
+  id: AntiPsychicKnife
+  name: anti-psionic knife
+  description: A special knife designed for killing psionics.
+  components:
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 8
+        Soul: 8
+  - type: AntiPsionicWeapon
+    modifiers:
+      coefficients:
+        Slash: 1.5
+        Soul: 1.5
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Weapons/Melee/anti_psychic_knife.rsi
+    state: icon
+  - type: Item
+    sprite: Nyanotrasen/Objects/Weapons/Melee/anti_psychic_knife.rsi
+    storedSprite:
+      state: icon
+      sprite: Nyanotrasen/Objects/Weapons/Melee/anti_psychic_knife.rsi
+  - type: Tag
+    tags:
+    - ForensicBeltEquip
+    - HighRiskItem
+  - type: StealTarget
+    stealGroup: AntiPsychicKnife
+
+# from _DV\Entities\Clothing\Neck\cloaks.yml
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckCloakMystagogue
+  name: mystagogue's cloak
+  suffix: Delta-V
+  description: A comfy white and purple cloak, perfect for those sleepless nights when you're haunted by the yet unsolved mysteries of the universe.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Neck/Cloaks/mystacloak.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Neck/Cloaks/mystacloak.rsi
+  - type: StealTarget
+    stealGroup: HeadCloak
+
+# from _DV\Entities\Clothing\OuterClothing\Longcoats\command.yml
+- type: entity
+  parent: [ClothingOuterWinterCoat, ClothingUniformFoldableBase, BaseCommandContraband]
+  id: ClothingLongcoatRD
+  name: mystagogue's longcoat
+  description: A pure white double-breasted longcoat with a purple stripe, specifically designed for the mystagogue. Longcoats are fairly robust, offering some protection from the elements.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/mystagogue.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/mystagogue.rsi
+
+# from _DV\Entities\Clothing\Shoes\winter-boots.yml
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterMystagogue
+  name: Mystagogue's winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsrd.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsrd.rsi
+
+# from _DV\Entities\Markers\Spawners\jobs.yml
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointForensicMantis
+  name: psionic mantis # DeltaV - Rename Forensic Mantis to Psionic Mantis
+  components:
+  - type: SpawnPoint
+    job_id: ForensicMantis
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _DV/Markers/jobs.rsi
+        state: psionicmantis
+
+# from _DV\Entities\Objects\Devices\pda.yml
+- type: entity
+  parent: SciencePDA
+  id: PsionicMantisPDA
+  name: psionic mantis PDA
+  description: Smells like illegal substances.
+  components:
+  - type: Pda
+    id: ForensicMantisIDCard
+
+# Service
+
+# from _DV\Entities\Objects\Misc\identification_cards.yml
+- type: entity
+  parent: IDCardStandard
+  id: ForensicMantisIDCard
+  name: psionic mantis ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: stripe_top
+      color: &color-science-top "#a53aaa"
+    - state: stripe_bottom
+      color: &color-science-bottom "#652368"
+    - sprite: /Textures/_DV/Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: PsionicMantis
+  - type: PresetIdCard
+    job: ForensicMantis
+
+# from _DV\Entities\Structures\Storage\Closets\Lockers\lockers.yml
+- type: entity
+  parent: LockerBooze
+  id: LockerForensicMantis
+  name: psionic mantis' cabinet
+  suffix: Empty
+  description: You'll never know what's inside until you collapse the quantum superposition of all possible mysteries.
+  components:
+  - type: AccessReader
+    access: [["Mantis"]]
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+          MaterialWoodPlank1:
+            min: 1
+            max: 2
+
+# from _DV\Magic\forcewall_spells.yml
+- type: entity
+  parent: ActionForceWall
+  id: ActionForceWallBookOfMysteries
+  name: Force Wall
+  components:
+  - type: AutoRecharge
+    rechargeDuration: 90
+  - type: LimitedCharges
+    maxCharges: 1
+
+# from _DV\Objectives\stealTargetGroups.yml
+- type: stealTargetGroup
+  id: AntiPsychicKnife
+  name: steal-target-groups-anti-psychic-knife
+  sprite:
+    sprite: Nyanotrasen/Objects/Weapons/Melee/anti_psychic_knife.rsi
+    state: icon
+
+# from _DV\Objectives\stealTargetGroups.yml
+- type: stealTargetGroup
+  id: BibleMystagogue
+  name: steal-target-groups-bible-mystagogue
+  sprite:
+    sprite: Nyanotrasen/Objects/Specific/Chapel/holylight.rsi
+    state: icon
+
+# from _DV\Objectives\traitor.yml
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: BibleMystagogueStealObjective
+  components:
+  - type: NotJobRequirement
+    jobs: [ ResearchDirector ]
+  - type: StealCondition
+    stealGroup: BibleMystagogue
+    owner: job-name-rd
+
+# Chief Engineer steal objective
+
+# from _DV\Objectives\traitor.yml
+- type: entity
+  parent: BaseTraitorStealObjective
+  id: MantisKnifeStealObjective
+  components:
+  - type: Objective
+    difficulty: 1.75 # Pretty easy
+  - type: NotJobRequirement
+    jobs: [ ForensicMantis ]
+  - type: StealCondition
+    stealGroup: AntiPsychicKnife
+    owner: job-name-mantis
+
+# teach lesson
+
+# from _DV\Recipes\Lathes\clothing.yml
+- type: latheRecipe
+  parent: BaseCommandHatRecipe
+  id: ClothingHeadHatBeretMysta
+  result: ClothingHeadHatBeretMysta
+
+# from _DV\Recipes\Lathes\clothing.yml
+- type: latheRecipe
+  parent: BaseCommandHatRecipe
+  id: ClothingHeadHoodMysta
+  result: ClothingHeadHoodMysta
+
+# from _DV\Recipes\Lathes\clothing.yml
+- type: latheRecipe
+  parent: BaseCoatRecipe
+  id: ClothingLongcoatRD
+  result: ClothingLongcoatRD
+
+# from _DV\Recipes\Lathes\clothing.yml
+- type: latheRecipe
+  parent: BaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitMantis
+  result: ClothingUniformJumpsuitMantis
+
+# from _DV\Recipes\Lathes\clothing.yml
+- type: latheRecipe
+  parent: BaseJumpsuitRecipe
+  id: ClothingUniformSkirtMantis
+  result: ClothingUniformSkirtMantis
+
+# Courier
+
+# from _DV\StatusIcon\job.yml
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconForensicMantis
+  icon:
+    sprite: /Textures/_DV/Interface/Misc/job_icons.rsi
+    state: PsionicMantis
+  jobName: job-name-mantis
+
+# from _DV\tags.yml
+- type: Tag
+  id: ForensicBeltEquip

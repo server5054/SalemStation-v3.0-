@@ -704,6 +704,17 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     }
 
     /// <summary>
+    /// Goobstation - sets the reagent data new blood of this entity gets, e.g. viruses and antibodies.
+    /// Does not change blood already in the bloodstream.
+    /// </summary>
+    public void SetEntityBloodData(Entity<BloodstreamComponent> entity, List<ReagentData> data)
+    {
+        entity.Comp.BloodData = data;
+        entity.Comp.BloodReferenceSolution.SetReagentData(data);
+        Dirty(entity);
+    }
+
+    /// <summary>
     /// Get the reagent data for blood that a specific entity should have.
     /// </summary>
     public List<ReagentData> GetEntityBloodData(Entity<BloodstreamComponent?> entity)

@@ -1,0 +1,133 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  name: werewolf
+  parent: [ SimpleMobBase, StripableInventoryBase ]
+  id: MobWerewolf
+  description: A hulking, snarling beast of fur, claws and teeth. It was someone, once.
+  suffix: Werewolf form
+  components:
+  - type: WerewolfForm
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Goobstation/Mobs/Werewolf/werewolf.rsi
+    scale: 1.5, 1.5 # placeholder: remove once there is a bigger sprite
+    layers:
+    - map: [ "enum.WerewolfVisualLayers.Fur", "enum.DamageStateVisualLayers.Base" ]
+      state: werewolf-fur
+      color: "#7a4f3a"
+    - map: [ "enum.WerewolfVisualLayers.Eyes" ]
+      state: werewolf-eyes
+    - state: werewolf-details
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+  - type: Icon
+    sprite: _Goobstation/Mobs/Werewolf/werewolf.rsi
+    state: icon
+  - type: RotationVisuals
+    defaultRotation: 90
+    horizontalRotation: 90
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 120
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  # Three times the health of a humanoid.
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Critical
+      600: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      180: 0.7
+      240: 0.5
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 4.5
+  - type: CombatMode
+    canDisarm: true
+  - type: MeleeWeapon
+    angle: 60
+    altDisarm: false
+    canHeavyAttack: true
+    animation: WeaponArcClaw
+    wideAnimation: WeaponArcClaw
+    soundHit:
+      collection: AlienClaw
+    damage:
+      types:
+        Slash: 25
+  # Pouncing into a wall shouldn't hurt.
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 1000
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      path: /Audio/Effects/hit_kick.ogg
+  - type: GunBlocked
+    popupText: werewolf-gun-blocked
+  - type: Inventory
+    templateId: werewolf
+  - type: Hands
+  - type: ComplexInteraction
+  - type: Puller
+  - type: Cuffable
+  - type: Stripping
+  - type: BlockWriting
+  - type: Body
+    prototype: SmartCorgi
+  - type: UserInterface
+    interfaces:
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  # Same nutrition values as a humanoid, so they carry over between forms.
+  - type: Hunger
+    thresholds:
+      Overfed: 200
+      Okay: 150
+      Peckish: 100
+      Starving: 50
+      Dead: 0
+    baseDecayRate: 0.04166666666
+  - type: Thirst
+    thresholds:
+      OverHydrated: 600
+      Okay: 450
+      Thirsty: 300
+      Parched: 150
+      Dead: 0
+    baseDecayRate: 0.125
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks:
+    - Dog
+    understands:
+    - Dog
+    - TauCetiBasic
+  - type: Speech
+    speechVerb: Canine
+    speechSounds: Dog
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - CanPilot
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 4

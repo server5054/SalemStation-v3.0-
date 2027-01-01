@@ -36,12 +36,17 @@
   - Brig
   - Cryogenics
   - External # Goobstation
+  - Mantis # DeltaV
+  - Chapel # DeltaV
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
+      - type: BibleUser # DeltaV - Lets them heal with bibles
+      - type: Psionic # DeltaV - They start with telepathic chat
+      - type: DispelPower # DeltaV
 
 - type: startingGear
   id: ResearchDirectorGear

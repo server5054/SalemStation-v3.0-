@@ -1,0 +1,10 @@
+coven-leader-name = Coven Leader
+coven-leader-objective = Coordinate with your fellow Coven members and take direct control of lesser beings.
+coven-hex-master-name = Hex Master
+coven-hex-master-objective = Mark your victims, then ignite them. You cannot move while the five-minute countdown runs, and your death stops it.
+coven-necromancer-name = Necromancer
+coven-necromancer-objective = Raise the dead to help the Coven eliminate the crew.
+coven-necromancer-briefing = You are the Coven's Necromancer. Use Raise Zombie on a dead mob every 180 seconds. Your zombies cannot infect Coven members.
+coven-necromancer-invalid-target = You cannot raise that target as a zombie.
+coven-preset-name = Coven
+coven-preset-description = A Coven infiltrates the station.

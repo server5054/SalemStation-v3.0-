@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseWerewolfObjective
+  components:
+  - type: Objective
+    difficulty: 1.5
+    issuer: objective-issuer-werewolf
+  - type: RoleRequirement
+    roles:
+    - WerewolfRole
+
+- type: entity
+  parent: BaseWerewolfObjective
+  id: WerewolfFedObjective
+  name: Keep your stomach full.
+  description: The beast is always hungry. Make sure you are well fed by the end of the shift.
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Consumable/Food/meat.rsi
+      state: plain
+  - type: WerewolfFedCondition
+
+- type: entity
+  parent: BaseWerewolfObjective
+  id: WerewolfPackObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: _Goobstation/Mobs/Werewolf/werewolf.rsi
+      state: icon
+  - type: NumberObjective
+    min: 3
+    max: 5
+    title: objective-condition-werewolf-pack-title
+    description: objective-condition-werewolf-pack-description
+  - type: WerewolfPackCondition
+
+- type: entity
+  parent: BaseWerewolfObjective
+  id: WerewolfAlphaObjective
+  name: Be the Alpha.
+  description: Take control of the station. Every member of command must be dead or carry the curse, and you must live to lead them.
+  components:
+  - type: Objective
+    icon:
+      sprite: _Goobstation/Mobs/Werewolf/werewolf.rsi
+      state: icon
+  - type: WerewolfAlphaCondition
+
+- type: entity
+  parent: [ BaseWerewolfObjective, BaseSurviveObjective ]
+  id: WerewolfSurviveObjective
+  name: Survive.
+  description: Make sure you are still prowling the station when the shift ends.
+  components:
+  - type: Objective
+    icon:
+      sprite: _Goobstation/Mobs/Werewolf/werewolf.rsi
+      state: icon

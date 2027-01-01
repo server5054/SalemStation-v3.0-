@@ -1,0 +1,550 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# /tg/station-style viruses. Advanced viruses are built from symptoms; simple diseases have fixed behaviour.
+
+- type: entity
+  id: VirusAdvanced
+  parent: DiseaseBase
+  name: advanced virus
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Disease
+    canGainImmunity: false
+    mutationRate: 0
+    infectionRate: 0
+  - type: Virus
+
+- type: entity
+  id: VirusSimpleBase
+  parent: DiseaseBase
+  abstract: true
+  components:
+  - type: Disease
+    canGainImmunity: false
+    mutationRate: 0
+    infectionRate: 0
+
+# The Cold: rest or spaceacillin. Left alone, it can turn into the flu.
+- type: entity
+  id: VirusCommonCold
+  parent: VirusSimpleBase
+  name: The Cold
+  description: A common, mildly annoying contagion. If left untreated the subject will contract the flu.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-cold
+    form: virus-form-virus
+    maxStages: 3
+    cures: [ Spaceacilin ]
+    cureText: virus-cure-cold
+    spreadingModifier: 0.5
+    severity: Harmless
+    requiredOrgan: Lungs
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 2
+        requireSleeping: true
+        chance: 20
+        messages: [ virus-cold-better ]
+        popupType: Small
+        cure: true
+      - minStage: 2
+        chance: 1
+        messages: [ virus-cold-better ]
+        popupType: Small
+        cure: true
+      - minStage: 2
+        chance: 3
+        emote: Sneeze
+        spreadRange: 2
+        spreadFacing: true
+      - minStage: 2
+        chance: 3
+        emote: Cough
+        spreadRange: 1
+      - minStage: 2
+        chance: 2
+        messages: [ virus-cold-throat, virus-cold-mucus ]
+      - minStage: 3
+        chance: 0.5
+        infectWith: VirusFlu
+
+- type: entity
+  id: VirusFlu
+  parent: VirusSimpleBase
+  name: The Flu
+  description: A common, mildly annoying contagion. If left untreated the subject will feel quite unwell.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-flu
+    form: virus-form-virus
+    maxStages: 3
+    cureChance: 5
+    cures: [ Spaceacilin ]
+    cureText: virus-cure-flu
+    spreadingModifier: 0.75
+    severity: Minor
+    requiredOrgan: Lungs
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 2
+        requireSleeping: true
+        chance: 20
+        messages: [ virus-cold-better ]
+        popupType: Small
+        reduceStage: true
+        stop: true
+      - minStage: 2
+        chance: 2
+        emote: Sneeze
+        spreadRange: 2
+        spreadFacing: true
+      - minStage: 2
+        chance: 2
+        emote: Cough
+        spreadRange: 1
+      - minStage: 2
+        chance: 2
+        messages: [ virus-flu-muscles, virus-flu-weak ]
+      - minStage: 2
+        chance: 2
+        messages: [ virus-flu-stomach ]
+        effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Poison: 1
+      - minStage: 3
+        chance: 2
+        effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Poison: 1
+
+- type: entity
+  id: VirusCold9
+  parent: VirusSimpleBase
+  name: The Cold
+  suffix: ICE9
+  description: An adaption of the common cold, slightly more dangerous in nature. Freezes the host from the inside.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-cold9
+    form: virus-form-virus
+    maxStages: 3
+    cures: [ Spaceacilin ]
+    cureText: virus-cure-cold9
+    spread: Blood, Fluids, Contact
+    severity: Harmful
+    requiredOrgan: Lungs
+    behavior: !type:BodyTemperatureSymptom
+      key: cold9
+      perStage: -4
+      actions:
+      - minStage: 2
+        chance: 2
+        emote: Sneeze
+      - minStage: 2
+        chance: 3
+        messages: [ virus-cold9-throat, virus-cold9-stiff ]
+      - minStage: 3
+        chance: 10
+        messages: [ virus-cold9-freezing ]
+        popupType: MediumCaution
+        effects:
+        - !type:MovementSpeedModifier
+          effectProto: VirusSlowdownStatusEffect
+          walkSpeedModifier: 0.6
+          sprintSpeedModifier: 0.6
+          time: 4
+          type: Add
+        - !type:HealthChange
+          damage:
+            types:
+              Cold: 1
+
+- type: entity
+  id: VirusSpanishFlu
+  parent: VirusSimpleBase
+  name: Spanish Inquisition Flu
+  description: An adaptation of the common flu, slightly more dangerous in nature. Burns the host from the inside.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-spanish-flu
+    form: virus-form-virus
+    maxStages: 3
+    cureChance: 5
+    cures: [ Spaceacilin ]
+    cureText: virus-cure-spanish-flu
+    spreadingModifier: 0.75
+    severity: Dangerous
+    requiredOrgan: Lungs
+    behavior: !type:BodyTemperatureSymptom
+      key: spanishFlu
+      perStage: 6
+      actions:
+      - minStage: 2
+        chance: 3
+        emote: Sneeze
+        spreadRange: 2
+        spreadFacing: true
+      - minStage: 2
+        chance: 3
+        emote: Cough
+        spreadRange: 1
+      - minStage: 2
+        chance: 5
+        messages: [ virus-spanish-flu-hot, virus-spanish-flu-burning ]
+        effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Heat: 2
+      - minStage: 3
+        chance: 5
+        messages: [ virus-spanish-flu-inquisition ]
+        popupType: MediumCaution
+        effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Heat: 4
+
+- type: entity
+  id: VirusAnxiety
+  parent: VirusSimpleBase
+  name: Severe Anxiety
+  description: A well documented condition leading to 'butterflies in the stomach' in a literal sense.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-anxiety
+    form: virus-form-infection
+    maxStages: 4
+    cures: [ Ethanol ]
+    cureText: virus-cure-anxiety
+    spread: Blood, Fluids, Contact
+    severity: Minor
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 2
+        chance: 5
+        messages: [ virus-anxiety-anxious ]
+      - minStage: 3
+        chance: 5
+        messages: [ virus-anxiety-stomach ]
+        effects:
+        - !type:ModifyStatusEffect
+          effectProto: StatusEffectStutter
+          time: 20
+          type: Add
+        - !type:Jitter
+          time: 4
+      - minStage: 4
+        chance: 5
+        messages: [ virus-anxiety-butterflies ]
+        popupType: MediumCaution
+        emote: Cough
+        effects:
+        - !type:ModifyStatusEffect
+          effectProto: StatusEffectStutter
+          time: 40
+          type: Add
+        - !type:Jitter
+          time: 8
+        - !type:HealthChange
+          damage:
+            types:
+              Blunt: 1
+
+- type: entity
+  id: VirusBrainRot
+  parent: VirusSimpleBase
+  name: Brainrot
+  description: A disease which targets brain cells, leading to brain fog - though it is otherwise non-lethal.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-brain-rot
+    form: virus-form-infection
+    maxStages: 4
+    cureChance: 7.5
+    cures: [ Mannitol ]
+    spread: Blood, Fluids, Contact
+    severity: Harmful
+    bypassesImmunity: true
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 2
+        chance: 3
+        emote: Sigh
+      - minStage: 2
+        chance: 3
+        messages: [ virus-brain-rot-self, virus-brain-rot-fog ]
+      - minStage: 3
+        chance: 5
+        messages: [ virus-brain-rot-forget ]
+        effects:
+        - !type:ModifyStatusEffect
+          effectProto: StatusEffectSlurred
+          time: 20
+          type: Add
+      - minStage: 4
+        chance: 5
+        messages: [ virus-brain-rot-dumb ]
+        popupType: MediumCaution
+        effects:
+        - !type:ModifyStatusEffect
+          effectProto: StatusEffectShuffle
+          time: 8
+          type: Add
+        - !type:ModifyStatusEffect
+          effectProto: StatusEffectSlurred
+          time: 40
+          type: Add
+
+- type: entity
+  id: VirusBeesease
+  parent: VirusSimpleBase
+  name: Beesease
+  description: A strange disease that leads to the gestation of bees in the subject's stomach, which are often regurgitated.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-beesease
+    form: virus-form-infection
+    maxStages: 4
+    cures: [ Sugar ]
+    spread: Blood, Fluids, Contact
+    severity: Medium
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 2
+        chance: 3
+        messages: [ virus-beesease-honey ]
+      - minStage: 3
+        chance: 5
+        messages: [ virus-beesease-buzzing ]
+      - minStage: 3
+        chance: 3
+        messages: [ virus-beesease-stomach ]
+        effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Poison: 2
+      - minStage: 4
+        chance: 3
+        messages: [ virus-beesease-bee ]
+        popupType: MediumCaution
+        othersMessages: [ virus-beesease-bee-others ]
+        emote: Cough
+        scaleByPower: false
+        effects:
+        - !type:SpawnEntity
+          entity: MobAngryBee
+          predicted: false
+
+- type: entity
+  id: VirusGBS
+  parent: VirusSimpleBase
+  name: GBS
+  description: An extremely rare and dangerous disease that has been researched little due to its potentially apocalyptic nature.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-gbs
+    form: virus-form-virus
+    maxStages: 4
+    cureChance: 7.5
+    cures: [ Synaptizine, Sulfur ]
+    spread: Blood, Fluids, Contact
+    severity: Biohazard
+    bypassesImmunity: true
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 2
+        chance: 15
+        emote: Cough
+      - minStage: 3
+        chance: 15
+        messages: [ virus-gbs-sore ]
+        effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Cellular: 5
+      - minStage: 3
+        chance: 5
+        effects:
+        - !type:Vomit
+      - minStage: 4
+        messages: [ virus-gbs-rip ]
+        popupType: LargeCaution
+        effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Cellular: 15
+
+- type: entity
+  id: VirusFakeGBS
+  parent: VirusSimpleBase
+  name: GBS
+  suffix: Fake
+  description: An extremely rare and dangerous disease that has been researched little due to its potentially apocalyptic nature.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-fake-gbs
+    form: virus-form-virus
+    maxStages: 5
+    cures: [ Synaptizine, Sulfur ]
+    spread: Blood, Fluids, Contact
+    severity: Biohazard
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 2
+        chance: 5
+        emote: Cough
+      - minStage: 3
+        chance: 5
+        messages: [ virus-gbs-sore ]
+      - minStage: 5
+        chance: 10
+        messages: [ virus-gbs-rip ]
+        popupType: LargeCaution
+
+- type: entity
+  id: VirusPierrotsThroat
+  parent: VirusSimpleBase
+  name: Pierrot's Throat
+  description: A strange virus rumored to originate from unwashed clown costumes. Causes uncontrollable honking.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-pierrot
+    form: virus-form-virus
+    maxStages: 4
+    cureChance: 50
+    cures: [ JuiceBanana, BananaHonk ]
+    needsAllCures: false
+    cureText: virus-cure-pierrot
+    spreadingModifier: 0.75
+    severity: Medium
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 1
+        chance: 5
+        messages: [ virus-pierrot-silly ]
+      - minStage: 2
+        chance: 5
+        messages: [ virus-pierrot-funny ]
+      - minStage: 3
+        chance: 10
+        emote: Honk
+        spreadRange: 1
+      - minStage: 4
+        chance: 15
+        emote: Honk
+        spreadRange: 2
+      components:
+      - minStage: 4
+        components:
+          - type: Clumsy
+
+- type: entity
+  id: VirusWizarditis
+  parent: VirusSimpleBase
+  name: Wizarditis
+  description: Some speculate that this virus is the cause of the Space Wizard Federation's existence. Subjects shout magical gibberish and occasionally teleport.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-wizarditis
+    form: virus-form-virus
+    maxStages: 4
+    cureChance: 100
+    cures: [ ManlyDorf ]
+    cureText: virus-cure-wizarditis
+    spreadingModifier: 0.75
+    severity: Harmful
+    bypassesImmunity: true
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 2
+        chance: 3
+        messages: [ virus-wizarditis-1, virus-wizarditis-2 ]
+      - minStage: 3
+        chance: 3
+        messages: [ virus-wizarditis-3 ]
+        othersMessages: [ virus-wizarditis-shout ]
+      - minStage: 4
+        chance: 2
+        messages: [ virus-wizarditis-teleport ]
+        popupType: MediumCaution
+        scaleByPower: false
+        effects:
+        - !type:RandomTeleport
+          radius:
+            min: 3
+            max: 10
+
+- type: entity
+  id: VirusFungalTB
+  parent: VirusSimpleBase
+  name: Fungal Tuberculosis
+  description: A rare and highly transmissible virulent fungus. Few samples exist, rumoured to be carefully grown and cultured by clandestine bio-weapon specialists.
+  components:
+  - type: Virus
+    advanced: false
+    agent: virus-agent-fungal-tb
+    form: virus-form-fungus
+    maxStages: 5
+    cureChance: 2.5
+    cures: [ Spaceacilin, DexalinPlus ]
+    spreadingModifier: 1
+    severity: Biohazard
+    bypassesImmunity: true
+    requiredOrgan: Lungs
+    behavior: !type:StagedSymptom
+      actions:
+      - minStage: 2
+        chance: 5
+        emote: Cough
+        spreadRange: 2
+      - minStage: 2
+        chance: 3
+        messages: [ virus-tb-chest ]
+      - minStage: 4
+        chance: 5
+        messages: [ virus-tb-breath ]
+        emote: Gasp
+        effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Asphyxiation: 5
+      - minStage: 4
+        chance: 5
+        messages: [ virus-tb-tired ]
+        effects:
+        - !type:ModifyStatusEffect
+          effectProto: StatusEffectDrowsiness
+          time: 20
+          type: Add
+      - minStage: 5
+        chance: 10
+        messages: [ virus-tb-burning ]
+        popupType: LargeCaution
+        effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Asphyxiation: 5
+              Heat: 3
+        - !type:Vomit

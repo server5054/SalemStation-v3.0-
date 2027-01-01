@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# What each reagent does to advanced viruses in blood it is mixed with (outside a body). One unit is used up per change.
+# Levels are the range of symptom levels an evolution can add.
+
+- type: virusMutagen
+  id: VirusRations
+  reagent: VirusRations
+  minLevel: 1
+  maxLevel: 1
+
+- type: virusMutagen
+  id: VirusFood
+  reagent: VirusFood
+  minLevel: 1
+  maxLevel: 2
+
+- type: virusMutagen
+  id: UnstableMutagen
+  reagent: UnstableMutagen
+  minLevel: 2
+  maxLevel: 4
+
+- type: virusMutagen
+  id: MutagenicAgar
+  reagent: MutagenicAgar
+  minLevel: 3
+  maxLevel: 3
+
+- type: virusMutagen
+  id: SucroseAgar
+  reagent: SucroseAgar
+  minLevel: 4
+  maxLevel: 4
+
+- type: virusMutagen
+  id: Plasma
+  reagent: Plasma
+  minLevel: 4
+  maxLevel: 6
+
+- type: virusMutagen
+  id: WeakVirusPlasma
+  reagent: WeakVirusPlasma
+  minLevel: 5
+  maxLevel: 5
+
+- type: virusMutagen
+  id: Uranium
+  reagent: Uranium
+  minLevel: 5
+  maxLevel: 6
+
+- type: virusMutagen
+  id: VirusPlasma
+  reagent: VirusPlasma
+  minLevel: 6
+  maxLevel: 6
+
+- type: virusMutagen
+  id: DecayingUraniumGel
+  reagent: DecayingUraniumGel
+  minLevel: 6
+  maxLevel: 7
+
+- type: virusMutagen
+  id: UnstableUraniumGel
+  reagent: UnstableUraniumGel
+  minLevel: 7
+  maxLevel: 7
+
+- type: virusMutagen
+  id: StableUraniumGel
+  reagent: StableUraniumGel
+  minLevel: 8
+  maxLevel: 8
+
+- type: virusMutagen
+  id: ExoticAgar
+  reagent: ExoticAgar
+  minLevel: 9
+  maxLevel: 9
+
+- type: virusMutagen
+  id: Synaptizine
+  reagent: Synaptizine
+  mutation: Devolve
+
+- type: virusMutagen
+  id: Formaldehyde
+  reagent: Formaldehyde
+  mutation: Neuter

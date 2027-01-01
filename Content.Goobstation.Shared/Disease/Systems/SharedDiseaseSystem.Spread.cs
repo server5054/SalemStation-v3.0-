@@ -113,6 +113,10 @@ public partial class SharedDiseaseSystem
         if (!Resolve(ent, ref ent.Comp))
             return;
 
+        // viruses mutate through virology, not this
+        if (HasComp<Virus.VirusComponent>(ent))
+            return;
+
         // if you're reading this and want something to affect mutation rate, make and use an event for it
         float rate = mutationRate ?? ent.Comp.MutationRate;
 

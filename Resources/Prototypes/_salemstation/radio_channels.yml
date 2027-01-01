@@ -1,0 +1,7 @@
+- type: radioChannel
+  id: Coven
+  name: chat-radio-coven
+  keycode: 'k'
+  frequency: 1667
+  color: "#ac70c7"
+  longRange: true

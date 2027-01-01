@@ -1,0 +1,524 @@
+﻿# from _DV\Damage\modifier_sets.yml
+- type: damageModifierSet
+  id: ShockAbsorber
+  coefficients:
+    Blunt: 0.7
+    Slash: 0.5
+    Piercing: 0.7
+    Shock: 0
+  flatReductions:
+    Blunt: 5
+    Heat: 5
+
+# from _DV\Damage\modifier_sets.yml
+- type: damageModifierSet
+  id: CorporealSpirit
+  coefficients:
+    Cold: 0.0
+    Shock: 0.5
+    Blunt: 0.0
+    Slash: 0.0
+    Piercing: 0.0
+    Heat: 1.5
+    Holy: 3.0
+    Soul: 0.0
+
+# from Nyanotrasen\ai_factions.yml
+- type: npcFaction
+  id: PsionicInterloper # Crew aligned psionic
+  hostile:
+  - GlimmerMonster
+
+# from Nyanotrasen\ai_factions.yml
+- type: npcFaction
+  id: GlimmerMonster # Crew hostile psionic
+  hostile:
+  - PsionicInterloper
+
+# from _DV\tags.yml
+- type: Tag
+  id: HandLabeler
+
+# from _DV\Damage\types.yml
+- type: damageType
+  id: Soul
+  name: damage-type-soul
+  armorCoefficientPrice: 1
+  armorFlatPrice: 1
+
+# from _DV\Entities\Objects\Specific\Species\kitsune.yml
+# from Nyanotrasen\Entities\Mobs\Player\special.yml
+- type: entity
+  parent: [ Incorporeal, BaseMob ]
+  id: MobObserverTelegnostic
+  name: telegnostic projection
+  description: Ominous.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _DV/Mobs/Ghosts/telegnosis.rsi
+    color: "#90EE90"
+    layers:
+      - state: telegnosis
+        shader: unshaded
+  - type: Psionic
+  - type: Physics
+    fixedRotation: true
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 6
+    baseWalkSpeed: 4
+  - type: PsionicallyInvisible
+  - type: Eye
+    drawFov: false
+    visMask:
+      - Normal
+      - PsionicInvisibility
+  - type: Input
+    context: "ghost"
+  - type: TelegnosticProjection
+  - type: Stealth
+    lastVisibility: 0.66
+  - type: Visibility
+    layer: 4
+  - type: NoNormalInteraction
+
+# from _DV\Entities\Objects\Weapons\Guns\Projectiles\hitscan.yml
+- type: entity
+  parent: BasicHitscan
+  id: WispLash
+  name: wisp lash
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_omni
+    travelFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: beam_omni
+    impactFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: impact_omni
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Soul: 8
+        Shock: 8
+
+# from _DV\NPC\wisp.yml
+- type: htnCompound
+  id: GlimmerWispCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: RangedCombatCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: DrainPsionicCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound
+
+  - preconditions:
+      - !type:PulledPrecondition
+        isPulled: true
+    tasks:
+      - !type:HTNPrimitiveTask
+        operator: !type:UnPullOperator
+          shutdownState: TaskFinished
+
+# from Nyanotrasen\Catalog\Fills\Boxes\general.yml
+- type: entity
+  name: holy water kit
+  parent: BoxCardboard
+  id: BoxHolyWater
+  description: This box is filled with everything you need to make homemade holy water. Water not included.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: DrinkWineCan
+          amount: 2
+        - id: SprayBottle
+        - id: ChemistryBottleMercury
+          amount: 2
+  - type: Sprite
+    layers:
+      - state: box_science
+      - sprite: Nyanotrasen/Objects/Storage/boxes.rsi
+        state: holywater
+
+# from Nyanotrasen\Entities\Objects\Specific\Medical\pills.yml
+- type: entity
+  name: mindbreaker toxin
+  parent: Pill
+  id: PillMindbreakerToxin
+  description: Removes psionics when ingested. Mildly poisonous.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: MindbreakerToxin
+          Quantity: 20
+
+# from _DV\Reagents\Materials\materials.yml
+- type: material
+  id: Bluespace
+  name: bluespace
+  unit: materials-unit-crystal
+  icon: { sprite: /Textures/Nyanotrasen/Objects/Materials/materials.rsi, state: bluespace }
+  color: "#53a9ff"
+  stackEntity: MaterialBluespace
+  price: 15
+
+# from _DV\Stacks\Materials\materials.yml
+- type: stack
+  id: Bluespace
+  name: stack-bluespace
+  icon: { sprite: Nyanotrasen/Objects/Materials/materials.rsi, state: bluespace }
+  spawn: MaterialBluespace
+  maxCount: 5
+
+# from _DV\Reagents\Materials\materials.yml
+- type: material
+  id: NormalityCrystal
+  name: normality
+  unit: materials-unit-crystal
+  icon: { sprite: /Textures/Nyanotrasen/Objects/Materials/materials.rsi, state: bluespace }
+  color: "#999999"
+  stackEntity: CrystalNormality
+  price: 30
+
+# from _DV\Stacks\Materials\materials.yml
+- type: stack
+  id: NormalityCrystal
+  name: stack-normality-crystal
+  icon: { sprite: Nyanotrasen/Objects/Materials/materials.rsi, state: bluespace }
+  spawn: CrystalNormality
+  maxCount: 5
+
+# from _DV\tags.yml
+- type: Tag
+  id: NormalityCrystal
+
+# from _DV\Flavors\flavors.yml
+- type: flavor
+  id: Pure
+  flavorType: Complex
+  description: flavor-complex-pure
+
+# from _DV\Flavors\flavors.yml
+- type: flavor
+  id: Clarifying
+  flavorType: Complex
+  description: flavor-complex-clarifying
+
+# this is prefixed with "candy" to avoid clashes with potential future strawberries upstream
+
+# from _DV\Flavors\flavors.yml
+- type: flavor
+  id: sublime
+  flavorType: Complex
+  description: flavor-complex-sublime
+
+# from _DV\Reagents\narcotics.yml
+- type: reagent
+  id: LotophagoiOil
+  name: reagent-name-lotophagoi-oil
+  group: Narcotic
+  desc: reagent-desc-lotophagoi-oil
+  flavor: enthralling
+  color: "#FFBF00"
+  physicalDesc: reagent-physical-desc-overpowering
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.2
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        type: Add
+        time: 5
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectScrambled
+        type: Update
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectTelepathicRepeater
+        type: Add
+      - !type:RollPsionicAbility
+        bonusMultiplier: 4
+        conditions:
+        - !type:ReagentCondition
+          reagent: LotophagoiOil
+          min: 20
+
+# from _CD\Reagents\medicine.yml
+# from _CD\Reagents\medicine.yml
+# from _DV\Entities\Objects\Materials\materials.yml
+- type: entity
+  parent: MaterialBluespace
+  id: CrystalNormality # this is 1 not full because other stuff may assume its single
+  name: normality crystal
+  suffix: 1
+  description: It looks... normal.
+  components:
+  - type: Sprite
+    layers:
+    - state: bluespace
+      map: ["base"]
+    color: gray
+  - type: PhysicalComposition
+    materialComposition:
+      NormalityCrystal: 100
+  - type: Stack
+    stackType: NormalityCrystal
+    count: 1
+  - type: Tag
+    tags:
+    - NormalityCrystal
+
+# from _DV\Entities\Objects\Materials\materials.yml
+- type: entity
+  parent: BasePsionCrystal
+  id: PsionCrystalZap
+  name: zap crystal
+  description: A small psionic crystal humming with electricity.
+  components:
+  - type: Sprite
+    color: "#ebd039"
+  - type: AddComponentsImplant
+    componentsToAdd:
+    - type: NoosphericZapPower
+    - type: Psionic
+
+# from _DV\Entities\Objects\Materials\materials.yml
+- type: entity
+  parent: BasePsionCrystal
+  id: PsionCrystalTeleg
+  name: telegnosis crystal
+  description: A small psionic crystal. Everything reflected in it can be seen almost too clearly.
+  components:
+  - type: Sprite
+    color: "#9947b3"
+  - type: AddComponentsImplant
+    componentsToAdd:
+    - type: TelegnosisPower
+    - type: Psionic
+
+# from _DV\Entities\Objects\Materials\materials.yml
+- type: entity
+  parent: BasePsionCrystal
+  id: PsionCrystalPrecog
+  name: precognition crystal
+  description: A small psionic crystal. It makes you feel as if your foresight is clearer.
+  components:
+  - type: Sprite
+    color: "#3e81a0"
+  - type: AddComponentsImplant
+    componentsToAdd:
+    - type: PrecognitionPower
+    - type: Psionic
+
+# from _DV\Entities\Objects\Materials\materials.yml
+- type: entity
+  parent: BasePsionCrystal
+  id: PsionCrystalScream
+  name: scream crystal
+  description: A small psionic crystal. Holding it makes you feel like screaming out all your emotion.
+  components:
+  - type: Sprite
+    color: "#f12121"
+  - type: AddComponentsImplant
+    componentsToAdd:
+    - type: PsychokineticScreamPower
+    - type: Psionic
+
+# from _DV\Entities\Objects\Materials\materials.yml
+- type: entity
+  parent: BasePsionCrystal
+  id: PsionCrystalDispel
+  name: dispel crystal
+  description: A small psionic crystal. Holding it makes the world feel more real around you.
+  components:
+  - type: Sprite
+    color: "#e1f8f7"
+  - type: AddComponentsImplant
+    componentsToAdd:
+    - type: DispelPower
+    - type: Psionic
+
+# from _DV\Entities\Objects\Materials\materials.yml
+- type: entity
+  parent: BasePsionCrystal
+  id: PsionCrystalPulse
+  name: pulse crystal
+  description: A small psionic crystal. Holding it makes you feel as though your senses have been sharpened.
+  components:
+  - type: Sprite
+    color: "#49b852"
+  - type: AddComponentsImplant
+    componentsToAdd:
+    - type: MetapsionicPulsePower
+    - type: Psionic
+
+# from _DV\Entities\Objects\Materials\materials.yml
+- type: entity
+  parent: BasePsionCrystal
+  id: PsionCrystalRegen
+  name: regen crystal
+  description: A small psionic crystal. Holding it makes you feel healthier, but hungrier.
+  components:
+  - type: Sprite
+    color: "#e0305c"
+  - type: AddComponentsImplant
+    componentsToAdd:
+    - type: PsionicRegenerationPower
+    - type: Psionic
+
+# from _DV\Entities\Objects\Materials\materials.yml
+- type: entity
+  parent: BasePsionCrystal
+  id: PsionCrystalPyro
+  name: pyro crystal
+  description: A small psionic crystal. Holding it makes your rage flare up.
+  components:
+  - type: Sprite
+    color: "#e93313"
+  - type: AddComponentsImplant
+    componentsToAdd:
+    - type: PyrokinesisPower
+    - type: Psionic
+
+# from _DV\Access\service.yml
+- type: accessLevel
+  id: Library
+  name: id-card-access-level-library
+
+- type: entity
+  parent: MaterialBase
+  id: MaterialBluespace
+  name: bluespace crystal
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Materials/materials.rsi
+    layers:
+    - state: bluespace_3
+      map: ["base"]
+  - type: Appearance
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      Bluespace: 100
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - BluespaceCrystal
+    - RawMaterial
+  - type: Stack
+    stackType: Bluespace
+    baseLayer: base
+    layerStates:
+    - bluespace
+    - bluespace_2
+    - bluespace_3
+    count: 5
+
+
+- type: entity
+  parent: BaseItem
+  id: BasePsionCrystal
+  name: psion crystal
+  categories: [ HideSpawnMenu ]
+  description: A small crystal of attuned psionic energy.
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Materials/psicrystal.rsi
+    state: psicrystal
+  - type: SubdermalImplant
+  - type: DVInsertableImplant
+    implanterName: psion-crystal-implanter-name
+    implanterDescription: psion-crystal-implanter-description
+
+
+# from _DV\NPC\wisp.yml
+- type: htnCompound
+  id: DrainPsionicCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:PickDrainTargetOperator
+        targetKey: TargetCoordinates
+        drainKey: DrainTarget
+        rangeKey: IdleRange
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        pathfindInPlanning: false
+    - !type:HTNPrimitiveTask
+      operator: !type:DrainOperator
+        drainKey: DrainTarget
+
+# from Nyanotrasen\Entities\Clothing\Head\hats.yml
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadTinfoil
+  name: tinfoil hat
+  description: Protects you from all manner of psionic assaults.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Head/Hats/tinfoil.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Head/Hats/tinfoil.rsi
+  - type: PsionicallyInsulative
+    canBeFried: true
+  - type: Armor
+    modifiers:
+      coefficients:
+        Radiation: 0.95
+  - type: GuideHelp
+    guides:
+    - Psionics
+
+# from Nyanotrasen\Entities\Clothing\Head\hats.yml
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCage
+  name: insulative headcage
+  suffix: SelfUnremovable
+  description: Psionically insulates whoevers head is inside it. It takes time to resist out of.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Head/Hats/cage.rsi
+  - type: Clothing
+    stripDelay: 10
+    equipDelay: 5
+    sprite: Nyanotrasen/Clothing/Head/Hats/cage.rsi
+  - type: SelfUnremovableClothing
+  - type: PsionicallyInsulative
+    shieldsFromPsionics: false
+    canBeFried: true
+  - type: GuideHelp
+    guides:
+    - Psionics
+  - type: Tag
+    tags:
+    - ForensicBeltEquip
+
+# from _DV\tags.yml
+- type: Tag
+  id: BluespaceCrystal
+
+- type: flavor
+  id: enthralling
+  flavorType: Complex
+  description: flavor-complex-enthralling
+
+- type: entity
+  id: CMEffectScreech
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 1

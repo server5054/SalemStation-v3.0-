@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._DV.Mind;
 using Content.Shared.CCVar;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Systems;
@@ -35,6 +36,12 @@ public sealed class SSDIndicatorSystem : EntitySystem
             !HasComp<ActiveNPCComponent>(uid) &&
             HasComp<MindExaminableComponent>(uid))
         {
+            // DeltaV psionics: telegnostic projections and similar hide the SSD indicator
+            var ev = new ShowSSDIndicatorEvent();
+            RaiseLocalEvent(uid, ref ev);
+            if (ev.Hidden)
+                return;
+
             args.StatusIcons.Add(_prototype.Index(component.Icon));
         }
     }

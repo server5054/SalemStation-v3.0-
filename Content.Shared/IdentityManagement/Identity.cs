@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Ghost;
+using Content.Shared.CovenIllusion;
 using Content.Shared.IdentityManagement.Components;
 using Robust.Shared.Utility; // Goob
 
@@ -33,6 +34,11 @@ public static class Identity
 
         var uidName = meta.EntityName;
 
+        if (viewer != null && viewer != uid &&
+            ent.TryGetComponent<CovenGlamourComponent>(uid, out var glamour) &&
+            !string.IsNullOrWhiteSpace(glamour.Name))
+            return FormattedMessage.EscapeText(glamour.Name);
+
         if (!ent.TryGetComponent<IdentityComponent>(uid, out var identity))
             return FormattedMessage.EscapeText(uidName); // Goob Sanitize Text
 
@@ -51,6 +57,19 @@ public static class Identity
         }
 
         return $"{FormattedMessage.EscapeText(uidName)} ({FormattedMessage.EscapeText(identName)})"; // Goob Sanitize Text
+    }
+
+    /// <summary>
+    /// Preserves the normal viewer-independent identity behavior unless a glamour applies.
+    /// </summary>
+    public static string NameWithGlamour(EntityUid uid, IEntityManager ent, EntityUid? viewer)
+    {
+        if (viewer != null && viewer != uid &&
+            ent.TryGetComponent<CovenGlamourComponent>(uid, out var glamour) &&
+            !string.IsNullOrWhiteSpace(glamour.Name))
+            return Name(uid, ent, viewer);
+
+        return Name(uid, ent);
     }
 
     /// <summary>

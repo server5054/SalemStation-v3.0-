@@ -1147,6 +1147,8 @@
   minLimit: 0
   loadouts:
   - ResearchDirectorBeret
+  - ResearchDirectorHood # DeltaV
+  - MystagogueBeret # DeltaV
 
 - type: loadoutGroup
   id: ResearchDirectorNeck
@@ -1155,6 +1157,7 @@
   loadouts:
   - ResearchDirectorMantle
   - ResearchDirectorCloak
+  - MystagogueCloak # DeltaV
   - ResearchDirectorEnsemble # goob
 
 - type: loadoutGroup
@@ -1174,6 +1177,8 @@
   minLimit: 0
   loadouts:
   - ResearchDirectorLabCoat
+  - MystaLabCoat # DeltaV
+  - ResearchDirectorLongcoat # DeltaV
   - ResearchDirectorWintercoat
   - ResearchDirectorLabCoatPurple #goob
 
@@ -1183,6 +1188,7 @@
   loadouts:
   - BrownShoes
   - ScienceWinterBoots
+  - ResearchDirectorWinterBoots # DeltaV
 
 - type: loadoutGroup
   id: ResearchDirectorJobTrinkets

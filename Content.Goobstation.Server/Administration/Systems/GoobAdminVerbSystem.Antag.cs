@@ -4,6 +4,8 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.Blob;
 using Content.Goobstation.Server.Changeling.GameTicking.Rules;
 using Content.Goobstation.Server.Devil.GameTicking.Rules;
+using Content.Goobstation.Server.Werewolf.GameTicking.Rules;
+using Content.Goobstation.Shared.Werewolf.Components;
 using Content.Goobstation.Shared.Gangwars.Components;
 using Content.Goobstation.Server.Shadowling.Rules;
 using Content.Server.Administration.Managers;
@@ -75,6 +77,22 @@ public sealed partial class GoobAdminVerbSystem
             Message = Loc.GetString("admin-verb-make-devil"),
         };
         args.Verbs.Add(devilAntag);
+
+        // Werewolf
+        Verb werewolf = new()
+        {
+            Text = Loc.GetString("admin-verb-text-make-werewolf"),
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Goobstation/Mobs/Werewolf/werewolf.rsi"), "icon"),
+            Act = () =>
+            {
+                _antag.ForceMakeAntag<WerewolfRuleComponent>(targetPlayer, "Werewolf");
+            },
+            Impact = LogImpact.High,
+            Message = Loc.GetString("admin-verb-make-werewolf"),
+        };
+        if (!HasComp<SiliconComponent>(args.Target) && !HasComp<LycanthropyImmuneComponent>(args.Target))
+            args.Verbs.Add(werewolf);
 
         // Einstein Engines - Shadowlings
         Verb shadowling = new()

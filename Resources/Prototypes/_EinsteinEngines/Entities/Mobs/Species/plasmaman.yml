@@ -9,6 +9,7 @@
     - head
     - jumpsuit
   - type: ZombieImmune
+  - type: LycanthropyImmune # Goobstation
   - type: Icon
     sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
     state: full

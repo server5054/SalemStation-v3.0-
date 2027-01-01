@@ -6,6 +6,9 @@
   name: anomaly
   description: An impossible object. Should you be standing this close to it?
   components:
+  - type: Psionic # Nyano - makes psionic on creation
+  - type: GlimmerSource # Nyano - potential source of Glimmer
+    active: false
   - type: Anomaly
     offset: 0, 0.15
     pulseSound:

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Werewolf sprite supplied with the Goob Station werewolf antagonist design document; fur, eyes and details split into layers for recolouring.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "werewolf",
+      "directions": 4
+    },
+    {
+      "name": "werewolf-fur",
+      "directions": 4
+    },
+    {
+      "name": "werewolf-eyes",
+      "directions": 4
+    },
+    {
+      "name": "werewolf-details",
+      "directions": 4
+    }
+  ]
+}

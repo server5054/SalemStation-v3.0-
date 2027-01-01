@@ -1,3 +1,4 @@
+using Content.Shared._DV.Mind;
 using Content.Shared.Examine;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
@@ -39,6 +40,11 @@ public sealed class MindExamineSystem : EntitySystem
     private void OnExamined(Entity<MindExaminableComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
+            return;
+
+        var ssdEv = new ShowSSDIndicatorEvent();
+        RaiseLocalEvent(ent, ref ssdEv);
+        if (ssdEv.Hidden)
             return;
 
         var message = ent.Comp.State switch

@@ -280,6 +280,8 @@
     # Virology
     - id: DiseaseDiagnoserFlatPack
     - id: VaccinatorFlatPack
+    - id: PandemicFlatPack # Goobstation - tg viruses
+    - id: BoxVirology
     - id: CandyBowlFilledLollypopsMystery # Happy Halloween!
     - !type:NestedSelector # Happy Halloween!
       tableId: RandomSnackTable

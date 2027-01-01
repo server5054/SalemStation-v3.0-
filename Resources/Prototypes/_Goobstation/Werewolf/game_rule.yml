@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Minor roundstart antagonist, selectable from the antagonist preferences.
+- type: entity
+  parent: BaseGameRule
+  id: Werewolf
+  components:
+  - type: WerewolfRule
+  - type: GameRule
+    minPlayers: 15
+  - type: AntagObjectives
+    objectives:
+    - WerewolfFedObjective
+    - WerewolfPackObjective
+    - WerewolfAlphaObjective
+    - WerewolfSurviveObjective
+  - type: AntagSelection
+    selectionTime: IntraPlayerSpawn
+    agentName: werewolf-roundend-name
+    definitions:
+    - prefRoles: [ Werewolf ]
+      max: 1
+      playerRatio: 30
+      chaosScore: 100
+      jobBlacklist: [ Chaplain ]
+      blacklist:
+        components:
+        - LycanthropyImmune
+      mindRoles:
+      - WerewolfMindRole
+  - type: Tag
+    tags:
+    - RoundstartAntag

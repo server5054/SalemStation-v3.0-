@@ -1,0 +1,21 @@
+- type: entity
+  id: CovenHexFlame
+  name: hex flames
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: Effects/fire_greyscale.rsi
+    drawdepth: Effects
+    noRot: true
+    color: "#bc58ff"
+    layers:
+    - state: "2"
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 5
+  - type: Tag
+    tags:
+    - HideContextMenu

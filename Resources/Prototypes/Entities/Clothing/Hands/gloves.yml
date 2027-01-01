@@ -157,6 +157,14 @@
   - type: Fiber
     fiberMaterial: fibers-latex
   - type: FingerprintMask
+  - type: DiseaseProtection # Goobstation - tg viruses spread by skin contact
+    incoming:
+      chanceMultipliers:
+        Contact: 0.6
+        Fluids: 0.6
+    outgoing:
+      chanceMultipliers:
+        Contact: 0.6
 
 - type: entity
   parent: ClothingHandsButcherable
@@ -171,6 +179,14 @@
   - type: Fiber
     fiberMaterial: fibers-nitrile
   - type: FingerprintMask
+  - type: DiseaseProtection # Goobstation - tg viruses spread by skin contact
+    incoming:
+      chanceMultipliers:
+        Contact: 0.4
+        Fluids: 0.4
+    outgoing:
+      chanceMultipliers:
+        Contact: 0.4
 ####
 - type: entity
   parent: ClothingHandsButcherable

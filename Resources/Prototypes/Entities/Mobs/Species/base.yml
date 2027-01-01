@@ -269,6 +269,7 @@
   id: BaseMobSpeciesOrganic
   abstract: true
   components:
+  - type: PotentialPsionic # DeltaV - organic species can all be psionic
   - type: Absorbable # Goobstation - changelings
   - type: WraithAbsorbable # Goobstation - wraith
   - type: Barotrauma
@@ -340,6 +341,7 @@
   - type: FlightAffectedByScale # Goobstation: port EE height/width sliders.
   - type: StunVisuals
   - type: DiseaseCarrier
+  - type: VirusHost # Goobstation - tg viruses
   - type: Immunity
     affectedTypes:
     - Viral

@@ -514,4 +514,6 @@ public enum LogType
     SiliconLaws = 10005, // Goobstation
 
     Paint = 10006, // Goobstation
+
+    Psionics = 10007, // Nyano/DeltaV port - psionic powers
 }

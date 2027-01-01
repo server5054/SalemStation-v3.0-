@@ -35,7 +35,7 @@ public sealed partial class DnaData : ReagentData
             return false;
         }
 
-        return ((DnaData) other).DNA == DNA;
+        return other is DnaData dna && dna.DNA == DNA; // Goobstation - blood can carry other data too (viruses)
     }
 
     public override int GetHashCode()

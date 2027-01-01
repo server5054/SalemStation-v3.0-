@@ -1,0 +1,337 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# PanD.E.M.I.C. 2200
+
+- type: entity
+  id: Pandemic
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  name: PanD.E.M.I.C. 2200
+  description: A virus analysis machine. Insert a sample of blood to study its viruses and antibodies, culture viruses and make vaccines.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/vaccinator.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+    - state: unlit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Icon
+    sprite: Structures/Machines/vaccinator.rsi
+    state: icon
+  - type: Pandemic
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.4,0.25,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ActivatableUI
+    key: enum.PandemicUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.PandemicUiKey.Key:
+        type: PandemicBoundUserInterface
+  - type: ApcPowerReceiver
+    powerLoad: 250
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: WiresPanel
+  - type: Machine
+    board: PandemicMachineCircuitboard
+  - type: ItemSlots
+    slots:
+      beakerSlot:
+        whitelist:
+          components:
+          - FitsInDispenser
+  - type: ContainerContainer
+    containers:
+      beakerSlot: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  id: PandemicMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: PanD.E.M.I.C. 2200 machine board
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: Pandemic
+    stackRequirements:
+      Manipulator: 1
+      Cable: 5
+    tagRequirements:
+      GlassBeaker:
+        amount: 2
+        defaultPrototype: Beaker
+
+- type: entity
+  parent: BaseFlatpack
+  id: PandemicFlatPack
+  name: PanD.E.M.I.C. 2200 flat pack
+  description: A flatpack used for constructing a PanD.E.M.I.C. 2200.
+  components:
+  - type: Flatpack
+    entity: Pandemic
+
+# Bottles
+
+- type: entity
+  id: VirusCultureBottle
+  parent: BaseChemistryBottleFilled
+  name: virus culture bottle
+  description: A small bottle holding a virus culture.
+  components:
+  - type: Label
+    currentLabel: virus-culture-label
+
+- type: entity
+  id: VirusVaccineBottle
+  parent: BaseChemistryBottleFilled
+  name: vaccine bottle
+  description: A small bottle holding a vaccine. Inject or swallow it to become immune to a virus.
+  components:
+  - type: Label
+    currentLabel: virus-vaccine-bottle-label
+
+- type: entity
+  id: VirusCultureBottleCold
+  parent: VirusCultureBottle
+  suffix: Cold
+  components:
+  - type: Label
+    currentLabel: virus-culture-cold
+  - type: VirusCulture
+    virusName: virus-name-cold
+    strain:
+      symptoms:
+      - id: Sneezing
+
+- type: entity
+  id: VirusCultureBottleFlu
+  parent: VirusCultureBottle
+  suffix: Flu
+  components:
+  - type: Label
+    currentLabel: virus-culture-flu
+  - type: VirusCulture
+    virusName: virus-name-flu
+    strain:
+      symptoms:
+      - id: Cough
+
+- type: entity
+  id: VirusCultureBottleRandom
+  parent: VirusCultureBottle
+  suffix: Random
+  components:
+  - type: Label
+    currentLabel: virus-culture-random
+  - type: VirusCulture
+    randomSymptoms: 3
+    minLevel: 1
+    maxLevel: 6
+
+- type: entity
+  id: VirusCultureBottleRandomDangerous
+  parent: VirusCultureBottle
+  suffix: Random, Dangerous
+  components:
+  - type: Label
+    currentLabel: virus-culture-random
+  - type: VirusCulture
+    randomSymptoms: 5
+    minLevel: 4
+    maxLevel: 9
+
+- type: entity
+  id: VirusCultureBottleCommonCold
+  parent: VirusCultureBottle
+  suffix: The Cold
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusCommonCold
+
+- type: entity
+  id: VirusCultureBottleFluSimple
+  parent: VirusCultureBottle
+  suffix: The Flu
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusFlu
+
+- type: entity
+  id: VirusCultureBottleCold9
+  parent: VirusCultureBottle
+  suffix: ICE9 Cold
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusCold9
+
+- type: entity
+  id: VirusCultureBottleSpanishFlu
+  parent: VirusCultureBottle
+  suffix: Spanish Flu
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusSpanishFlu
+
+- type: entity
+  id: VirusCultureBottleAnxiety
+  parent: VirusCultureBottle
+  suffix: Anxiety
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusAnxiety
+
+- type: entity
+  id: VirusCultureBottleBrainRot
+  parent: VirusCultureBottle
+  suffix: Brainrot
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusBrainRot
+
+- type: entity
+  id: VirusCultureBottleBeesease
+  parent: VirusCultureBottle
+  suffix: Beesease
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusBeesease
+
+- type: entity
+  id: VirusCultureBottleGBS
+  parent: VirusCultureBottle
+  suffix: GBS
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusGBS
+
+- type: entity
+  id: VirusCultureBottleFakeGBS
+  parent: VirusCultureBottle
+  suffix: Fake GBS
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusFakeGBS
+
+- type: entity
+  id: VirusCultureBottlePierrotsThroat
+  parent: VirusCultureBottle
+  suffix: Pierrot's Throat
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusPierrotsThroat
+
+- type: entity
+  id: VirusCultureBottleWizarditis
+  parent: VirusCultureBottle
+  suffix: Wizarditis
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusWizarditis
+
+- type: entity
+  id: VirusCultureBottleFungalTB
+  parent: VirusCultureBottle
+  suffix: Fungal TB
+  components:
+  - type: VirusCulture
+    strain:
+      preset: VirusFungalTB
+
+- type: entity
+  id: ChemistryBottleVirusFood
+  parent: BaseChemistryBottleFilled
+  suffix: virus food
+  components:
+  - type: Label
+    currentLabel: reagent-name-virus-food
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: VirusFood
+          Quantity: 30
+
+- type: entity
+  id: ChemistryBottleMutagen
+  parent: BaseChemistryBottleFilled
+  suffix: unstable mutagen
+  components:
+  - type: Label
+    currentLabel: reagent-name-unstable-mutagen
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: UnstableMutagen
+          Quantity: 30
+
+- type: entity
+  id: BoxVirology
+  parent: BoxCardboard
+  name: virology starter box
+  description: Everything a budding virologist needs to start making the station sick.
+  components:
+  - type: StorageFill
+    contents:
+    - id: VirusCultureBottleCold
+    - id: VirusCultureBottleFlu
+    - id: VirusCultureBottleRandom
+    - id: ChemistryBottleVirusFood
+      amount: 2
+    - id: ChemistryBottleMutagen
+    - id: ChemistryBottleSynaptizine
+    - id: ChemistryBottleFormaldehyde
+
+# Slowdown from symptoms (headaches, pain, freezing).
+- type: entity
+  parent: StatusEffectSlowdown
+  id: VirusSlowdownStatusEffect
+  name: virus slowdown

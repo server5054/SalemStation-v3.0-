@@ -3,6 +3,7 @@
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server._DV.CosmicCult.Components; // DeltaV
 using Content.Server.Antag;
+using Content.Server.CovenInGameRules;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Zombies;
@@ -17,6 +18,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Content.Shared.Roles.Components;
+using Content.Shared.CovenMember;
 
 namespace Content.Server.Administration.Systems;
 
@@ -26,6 +28,7 @@ public sealed partial class AdminVerbSystem
     [Dependency] private readonly ZombieSystem _zombie = default!;
     [Dependency] private readonly GameTicker _gameTicker = default!;
     [Dependency] private readonly OutfitSystem _outfit = default!;
+    [Dependency] private readonly CovenRuleSystem _covenRule = default!;
 
     private static readonly EntProtoId DefaultTraitorRule = "Traitor";
     private static readonly EntProtoId DefaultInitialInfectedRule = "Zombie";
@@ -264,5 +267,32 @@ public sealed partial class AdminVerbSystem
         };
         args.Verbs.Add(cosmiccult);
         // End DeltaV Additions
+
+        var covenRoles = new (string Role, string Name)[]
+        {
+            ("covenLeader", "admin-verb-text-make-coven-leader"),
+            ("covenHexMaster", "admin-verb-text-make-coven-hex-master"),
+            ("covenNecromancer", "admin-verb-text-make-coven-necromancer"),
+            ("covenIllusionist", "admin-verb-text-make-coven-illusionist"),
+        };
+        foreach (var (role, nameKey) in covenRoles)
+        {
+            var name = Loc.GetString(nameKey);
+            var alreadyCoven = HasComp<CovenMemberComponent>(args.Target);
+            args.Verbs.Add(new Verb
+            {
+                Text = name,
+                Category = VerbCategory.Antag,
+                Icon = new SpriteSpecifier.Rsi(new("/Textures/Clothing/Head/Hats/wizardhat.rsi"), "icon"),
+                Disabled = alreadyCoven,
+                Message = Loc.GetString(alreadyCoven ? "admin-verb-coven-already-member" : "admin-verb-make-coven"),
+                Impact = LogImpact.High,
+                Act = () =>
+                {
+                    if (!_covenRule.MakeAdminCoven(targetPlayer, args.Target, role))
+                        _popup.PopupEntity(Loc.GetString("admin-verb-coven-failed"), args.User, args.User);
+                },
+            });
+        }
     }
 }

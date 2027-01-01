@@ -5,6 +5,7 @@ using Content.Server.Actions;
 using Content.Server.Body.Systems;
 using Content.Server.Chat;
 using Content.Server.Chat.Systems;
+using Content.Server.CovenNecromancy;
 using Content.Server.Emoting.Systems;
 using Content.Server.Speech.EntitySystems;
 using Content.Shared.Anomaly.Components;
@@ -12,6 +13,8 @@ using Content.Shared.Armor;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Cloning.Events;
 using Content.Shared.Chat;
+using Content.Shared.CovenMember;
+using Content.Shared.CovenEmpowerment;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
@@ -110,6 +113,7 @@ namespace Content.Server.Zombies
 
             SubscribeLocalEvent<PendingZombieComponent, MapInitEvent>(OnPendingMapInit);
             SubscribeLocalEvent<PendingZombieComponent, BeforeRemoveAnomalyOnDeathEvent>(OnBeforeRemoveAnomalyOnDeath);
+            SubscribeLocalEvent<PendingZombieComponent, ComponentShutdown>(OnPendingShutdown);
 
             SubscribeLocalEvent<IncurableZombieComponent, MapInitEvent>(OnPendingMapInit);
 
@@ -120,6 +124,12 @@ namespace Content.Server.Zombies
             SubscribeLocalEvent<ZombieComponent, ComponentShutdown>(OnShutdown);
             // more goob something something unzombify this shit needs cleanup
             SubscribeLocalEvent<ZombieComponent, EntityUnZombifiedEvent>(OnUnZombifyEvent);
+        }
+
+        private void OnPendingShutdown(Entity<PendingZombieComponent> ent, ref ComponentShutdown args)
+        {
+            if (!TerminatingOrDeleted(ent) && !HasComp<ZombieComponent>(ent))
+                RemComp<CovenZombieComponent>(ent);
         }
 
         private void OnBeforeRemoveAnomalyOnDeath(Entity<PendingZombieComponent> ent, ref BeforeRemoveAnomalyOnDeathEvent args)
@@ -313,6 +323,7 @@ namespace Content.Server.Zombies
                 return;
 
             var cannotSpread = HasComp<NonSpreaderZombieComponent>(args.User);
+            var covenZombie = HasComp<CovenZombieComponent>(args.User);
 
             foreach (var uid in args.HitEntities)
             {
@@ -335,6 +346,7 @@ namespace Content.Server.Zombies
 
                     // If we cannot infect the living target, the zed will just heal itself.
                     if (HasComp<ZombieImmuneComponent>(uid) || cannotSpread ||
+                        (covenZombie && HasComp<CovenMemberComponent>(uid)) ||
                         !_random.Prob(GetZombieInfectionChance(uid, entity.Comp)))
                         continue;
 
@@ -346,14 +358,17 @@ namespace Content.Server.Zombies
 
                     EnsureComp<PendingZombieComponent>(uid);
                     EnsureComp<ZombifyOnDeathComponent>(uid);
+                    if (covenZombie)
+                        EnsureComp<CovenZombieComponent>(uid);
                 }
                 else
                 {
-                    if (HasComp<ZombieImmuneComponent>(uid) || cannotSpread)
+                    if (HasComp<ZombieImmuneComponent>(uid) || cannotSpread ||
+                        (covenZombie && HasComp<CovenMemberComponent>(uid)))
                         continue;
 
                     // If the target is dead and can be infected, infect.
-                    ZombifyEntity(uid);
+                    ZombifyEntity(uid, covenZombie: covenZombie);
                     args.Handled = true;
                 }
             }
@@ -474,6 +489,7 @@ namespace Content.Server.Zombies
             if (TerminatingOrDeleted(ent))
                 return;
 
+            RemComp<CovenEmpoweredZombieComponent>(ent);
             _language.UpdateEntityLanguages(ent.Owner); // This uses ent.Owner because UpdateEntityLanguages checks for <LanguageSpeakerComponent>.
         }
 

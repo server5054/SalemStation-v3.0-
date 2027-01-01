@@ -40,6 +40,8 @@
     incoming:
       powerModifiers:
         Blood: -1 # immune to plague mice
+        Contact: -1 # Goobstation - tg viruses
+        Fluids: -1
       chanceMultipliers:
         Blood: 0.5
 

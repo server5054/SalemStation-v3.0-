@@ -1,0 +1,11 @@
+- type: gamePreset
+  id: Coven
+  alias:
+  - coven
+  name: coven-preset-name
+  description: coven-preset-description
+  showInVote: false
+  rules:
+  - Coven
+  - BasicStationEventScheduler
+  - BasicRoundstartVariation

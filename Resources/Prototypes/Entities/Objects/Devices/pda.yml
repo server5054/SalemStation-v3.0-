@@ -852,7 +852,14 @@
     accentVColor: "#8900c9"
   - type: Icon
     state: pda-rd
-
+  - type: CartridgeLoader # Nyanotrasen - Glimmer Monitor
+    preinstalled:
+      - CrewManifestCartridge
+      - NotekeeperCartridge
+      - NanoTaskCartridge
+      - NewsReaderCartridge
+      - GlimmerMonitorCartridge
+      - NanoChatCartridge # DeltaV
 - type: entity
   parent: BasePDA
   id: SciencePDA
@@ -871,7 +878,14 @@
     accentVColor: "#8900c9"
   - type: Icon
     state: pda-science
-
+  - type: CartridgeLoader # Nyanotrasen - Glimmer Monitor
+    preinstalled:
+      - CrewManifestCartridge
+      - NotekeeperCartridge
+      - NanoTaskCartridge
+      - NewsReaderCartridge
+      - GlimmerMonitorCartridge
+      - NanoChatCartridge # DeltaV
 - type: entity
   parent: BaseSecurityPDA
   id: HoSPDA

@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: technology
+  id: BlessedMunitions
+  name: research-technology-blessed-munitions
+  icon:
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
+    state: base
+  discipline: Arsenal
+  tier: 1
+  cost: 7500
+  recipeUnlocks:
+  - SpeedLoaderMagnumBlessed
+  - MagazineBoxMagnumBlessed
+  - MagazineShotgunBlessed
+  - BoxShotgunBlessed
+  position: 2,4
+  technologyPrerequisites:
+  - DraconicMunitions
+
+# Costs mirror the incendiary variants, plus a little silver for the blessing.
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: SpeedLoaderMagnumBlessed
+  result: SpeedLoaderMagnumBlessed
+  materials:
+    Steel: 50
+    Plastic: 150
+    Silver: 30
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxMagnumBlessed
+  result: MagazineBoxMagnumBlessed
+  materials:
+    Plastic: 240
+    Silver: 60
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazineShotgunBlessed
+  result: MagazineShotgunBlessed
+  materials:
+    Steel: 100
+    Plastic: 190
+    Silver: 40
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: BoxShotgunBlessed
+  result: BoxShotgunBlessed
+  materials:
+    Steel: 80
+    Plastic: 320
+    Silver: 60
+
+# 10 silver sheets.
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: HandcuffsSilver
+  result: HandcuffsSilver
+  materials:
+    Silver: 1000

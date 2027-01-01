@@ -1,0 +1,39 @@
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleCovenLeader
+  name: Coven Leader Role
+  components:
+  - type: MindRole
+    antagPrototype: covenLeader
+    exclusiveAntag: true
+    roleType: TeamAntagonist
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleCovenHexMaster
+  name: Coven Hex Master Role
+  components:
+  - type: MindRole
+    antagPrototype: covenHexMaster
+    exclusiveAntag: true
+    roleType: TeamAntagonist
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleCovenNecromancer
+  name: Coven Necromancer Role
+  components:
+  - type: MindRole
+    antagPrototype: covenNecromancer
+    exclusiveAntag: true
+    roleType: TeamAntagonist
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleCovenIllusionist
+  name: Coven Illusionist Role
+  components:
+  - type: MindRole
+    antagPrototype: covenIllusionist
+    exclusiveAntag: true
+    roleType: TeamAntagonist

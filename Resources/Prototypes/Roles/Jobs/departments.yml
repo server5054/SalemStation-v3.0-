@@ -143,6 +143,7 @@
   - Scientist
   - ResearchAssistant
   - Roboticist #Goob
+  - ForensicMantis # DeltaV
 
 - type: department
   id: Silicon

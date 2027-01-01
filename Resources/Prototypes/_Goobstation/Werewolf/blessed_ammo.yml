@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Blessed munitions: deal holy damage instead of their base damage type.
+# Holy damage only hurts unholy creatures (werewolves, devils, ascended heretics...).
+
+# .45 magnum
+
+- type: entity
+  parent: BaseBullet
+  id: BulletMagnumBlessed
+  categories: [ HideSpawnMenu ]
+  name: bullet (.45 magnum blessed)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Holy: 35
+
+- type: entity
+  parent: BaseCartridgeMagnum
+  id: CartridgeMagnumBlessed
+  name: cartridge (.45 magnum blessed)
+  description: Heavy magnum cartridge mostly used by revolvers. Blessed ammunition has a consecrated silver tip that only harms the unholy.
+  components:
+  - type: CartridgeAmmo
+    proto: BulletMagnumBlessed
+  - type: Sprite
+    layers:
+    - state: base
+      map: [ "enum.AmmoVisualLayers.Base" ]
+    - state: tip
+      map: [ "enum.AmmoVisualLayers.Tip" ]
+      color: "#f2e6a0"
+
+- type: entity
+  parent: SpeedLoaderMagnum
+  id: SpeedLoaderMagnumBlessed
+  name: "speed loader (.45 magnum blessed)"
+  description: Designed to quickly load up to six rounds of .45 magnum into an empty revolver. Intended to hold blessed ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeMagnumBlessed
+
+- type: entity
+  parent: MagazineBoxMagnum
+  id: MagazineBoxMagnumBlessed
+  name: ammunition box (.45 magnum blessed)
+  description: A cardboard box of .45 magnum rounds. Intended to hold blessed ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeMagnumBlessed
+
+# 12 gauge
+
+- type: entity
+  parent: BaseBullet
+  id: PelletShotgunBlessed
+  categories: [ HideSpawnMenu ]
+  name: pellet (.50 blessed)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Holy: 10
+
+- type: entity
+  parent: PelletShotgunBlessed
+  id: PelletShotgunBlessedSpread
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunBlessed
+    count: 6
+    spread: 15
+
+- type: entity
+  parent: ShellShotgun
+  id: ShellShotgunBlessed
+  name: shell (12 Gauge blessed)
+  description: A shotgun shell packed with consecrated silver shot that only harms the unholy.
+  components:
+  - type: CartridgeAmmo
+    proto: PelletShotgunBlessedSpread
+  - type: Sprite
+    layers:
+    - state: base
+      map: [ "enum.AmmoVisualLayers.Base" ]
+    color: "#f2e6a0"
+
+- type: entity
+  parent: MagazineShotgun
+  id: MagazineShotgunBlessed
+  name: ammo drum (12 Gauge blessed)
+  description: A large drum magazine used by some military-grade automatic shotguns. Intended to hold blessed ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgunBlessed
+
+- type: entity
+  parent: BoxLethalshot
+  id: BoxShotgunBlessed
+  name: ammunition box (12 Gauge blessed)
+  description: A cardboard box of 12 Gauge shotgun shells. Intended to hold blessed ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgunBlessed

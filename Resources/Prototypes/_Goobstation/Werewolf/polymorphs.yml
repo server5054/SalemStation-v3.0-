@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: polymorph
+  id: WerewolfForm
+  configuration:
+    entity: MobWerewolf
+    forced: true # reverting is handled by the werewolf's own action
+    transferName: true
+    transferDamage: true
+    transferHumanoidAppearance: false
+    inventory: Transfer # items without a matching slot (jumpsuit, headset, belt, etc.) fall to the floor
+    revertOnCrit: false
+    revertOnDeath: false
+    revertOnEat: false
+    polymorphSound: /Audio/_DV/Voice/Vulpkanin/howl.ogg
+    polymorphPopup: werewolf-transform-popup
+    exitPolymorphPopup: werewolf-revert-popup

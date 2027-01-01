@@ -11,6 +11,36 @@ namespace Content.Shared._DV.CCVars;
 // ReSharper disable once InconsistentNaming - Shush you
 public sealed partial class DCCVars
 {
+    /*
+     * Glimmer
+     */
+
+    /// <summary>
+    ///    Whether glimmer is enabled.
+    /// </summary>
+    public static readonly CVarDef<bool> GlimmerEnabled =
+        CVarDef.Create("glimmer.enabled", true, CVar.REPLICATED);
+
+    /// <summary>
+    ///     Passive glimmer drain per second.
+    ///     Note that this is randomized and this is an average value.
+    /// </summary>
+    public static readonly CVarDef<float> GlimmerLostPerSecond =
+        CVarDef.Create("glimmer.passive_drain_per_second", 0.1f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Whether random rolls for psionics are allowed.
+    ///     Guaranteed psionics will still go through.
+    /// </summary>
+    public static readonly CVarDef<bool> PsionicRollsEnabled =
+        CVarDef.Create("psionics.rolls_enabled", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Disables the fullscreen shader at 700+ glimmer.
+    /// </summary>
+    public static readonly CVarDef<bool> DisableGlimmerShader =
+        CVarDef.Create("accessibility.disable_glimmer_shader", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
     /// <summary>
     /// Disables all vision filters for species like Vulpkanin or Harpies. There are good reasons someone might want to disable these.
     /// </summary>

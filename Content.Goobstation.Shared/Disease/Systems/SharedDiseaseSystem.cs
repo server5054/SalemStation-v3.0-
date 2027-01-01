@@ -128,6 +128,10 @@ public abstract partial class SharedDiseaseSystem : EntitySystem
 
     private void OnUpdateDisease(Entity<DiseaseComponent> ent, ref DiseaseUpdateEvent args)
     {
+        // Goobstation - viruses (tg-style) handle their own progression and cures
+        if (HasComp<Virus.VirusComponent>(ent))
+            return;
+
         var timeDelta = (float)_updateInterval.TotalSeconds;
         var alive = !_mobState.IsDead(args.Ent.Owner) || ent.Comp.AffectsDead;
 
@@ -194,6 +198,23 @@ public abstract partial class SharedDiseaseSystem : EntitySystem
             return;
 
         ent.Comp.InfectionProgress = Math.Min(ent.Comp.InfectionProgress + amount, 1f);
+        Dirty(ent);
+    }
+
+    /// <summary>
+    /// Goobstation - for tg-style viruses, which run their own progression: sets the values HUDs and other disease code read.
+    /// </summary>
+    public void SetVirusDiseaseState(Entity<DiseaseComponent?> ent, int genotype, float progress, float complexity)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return;
+
+        ent.Comp.Genotype = genotype;
+        ent.Comp.InfectionProgress = progress;
+        ent.Comp.Complexity = complexity;
+        ent.Comp.CanGainImmunity = false;
+        ent.Comp.MutationRate = 0f;
+        ent.Comp.InfectionRate = 0f;
         Dirty(ent);
     }
 

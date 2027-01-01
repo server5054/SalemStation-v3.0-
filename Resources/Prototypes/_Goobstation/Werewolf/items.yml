@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Silver handcuffs: a werewolf restrained by these can actually die, and can't thrash out of them.
+- type: entity
+  parent: Handcuffs
+  id: HandcuffsSilver
+  name: silver handcuffs
+  description: Handcuffs forged from pure silver. Said to hold any creature of the night - and to let it die.
+  components:
+  - type: SilverRestraint
+  - type: Sprite
+    sprite: _Goobstation/Objects/Misc/silver_handcuffs.rsi
+    state: handcuff
+  - type: Item
+    sprite: Objects/Misc/handcuffs.rsi # inhands
+  - type: Handcuff
+    cuffedRSI: Objects/Misc/handcuffs.rsi
+    bodyIconState: body-overlay
+    color: "#d9dde8"
+  - type: PhysicalComposition
+    materialComposition:
+      Silver: 1000
+
+- type: entity
+  parent: FoodProduceBase
+  id: Wolfsbane
+  name: wolfsbane
+  description: A sprig of purple monkshood. Pressed against a living, cursed lycanthrope for long enough, it draws the curse out.
+  components:
+  - type: Wolfsbane
+  - type: FlavorProfile
+    flavors:
+    - bitter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/wolfsbane.rsi
+  - type: Item
+    size: Small
+  - type: Produce
+    seedId: wolfsbane
+
+- type: entity
+  parent: SeedBase
+  id: WolfsbaneSeeds
+  name: packet of wolfsbane seeds
+  description: "Plant these and keep them away from anyone suspiciously hairy."
+  components:
+  - type: Seed
+    seedId: wolfsbane
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/wolfsbane.rsi
+
+- type: seed
+  id: wolfsbane
+  name: seeds-wolfsbane-name
+  noun: seeds-noun-seeds
+  displayName: seeds-wolfsbane-display-name
+  plantRsi: _Goobstation/Objects/Specific/Hydroponics/wolfsbane.rsi
+  packetPrototype: WolfsbaneSeeds
+  productPrototypes:
+  - Wolfsbane
+  growthStages: 3
+  lifespan: 25
+  maturation: 8
+  production: 3
+  yield: 2
+  potency: 10
+  waterConsumption: 0.60
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: entity
+  parent: BaseItem
+  id: WoodenStake
+  name: wooden stake
+  description: A sharpened length of wood. The classic answer to things that go bump in the night.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Weapons/Melee/wooden_stake.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Weapons/Melee/wooden_stake.rsi
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 1.2
+    damage:
+      types:
+        Piercing: 4
+        Holy: 4
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tag
+    tags:
+    - WeaponMeleeStake
+
+# Monstrous Repellent Crate
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateMonstrousRepellent
+  name: monstrous repellent crate
+  description: Everything a nervous crew needs to keep the creatures of the night at bay. Contains wolfsbane seeds, wooden stakes, salt and garlic.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WolfsbaneSeeds
+          amount: 2
+        - id: FoodGarlic
+          amount: 2
+        - id: WoodenStake
+          amount: 4
+        - id: FoodShakerSalt
+          amount: 2
+
+- type: cargoProduct
+  id: SecurityMonstrousRepellent
+  icon:
+    sprite: _Goobstation/Mobs/Werewolf/werewolf.rsi
+    state: icon
+  product: CrateMonstrousRepellent
+  cost: 3000
+  category: cargoproduct-category-name-security
+  group: market
